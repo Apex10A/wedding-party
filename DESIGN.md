@@ -44,7 +44,10 @@ Contrast rules (all text must pass 4.5:1):
 7. RSVP button: ink background, yellow Anton text, full width, WhatsApp bubble icon.
 8. Tier tag: small outlined pill ("Starter", "Standard", "Premium") on demo sections only. Hidden on real client sites.
 9. Personal guest link card: dashed ink border on cream, "WELCOME, AUNTY BISI." in Anton.
-10. Credits footer (Premium): ink band, "AFTER-PARTY? OBVIOUSLY.", Nollywood-style credits lines.
+10. Credits (Premium): ink band, Nollywood-style credits that roll once when reached, then "AFTER-PARTY? OBVIOUSLY."
+11. Title card (Premium): dark rays above the hero, film title in yellow Anton with a tomato hard shadow, "Rated O" sticker. Guests scroll past it; it never blocks the invitation.
+12. Cast card (Premium): photo or initial on rays, then an ink panel with the name, "as The Bride" and a joke.
+13. Oriki (Premium): green band, family name in yellow Anton, Yoruba lines in the accent font with the English below.
 
 ## Imagery (photos)
 Photos are part of the design. They get the same poster treatment so they never look pasted on.

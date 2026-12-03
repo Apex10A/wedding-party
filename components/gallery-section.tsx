@@ -1,13 +1,13 @@
 import Image from "next/image";
 import type { Photo, Site } from "@/lib/site-schema";
-import { PhotoPlaceholder } from "./photo-placeholder";
+import { PhotoPlaceholder } from "./rays";
 import { PosterSection } from "./poster-section";
 
 const DEMO_FRAMES = [
-  { caption: "The proposal", rays: "green" },
-  { caption: "Pre-wedding shoot", rays: "ink" },
-  { caption: "With the family", rays: "ink" },
-  { caption: "Aso-ebi squad", rays: "green" },
+  { caption: "The proposal", colour: "green" },
+  { caption: "Pre-wedding shoot", colour: "ink" },
+  { caption: "With the family", colour: "ink" },
+  { caption: "Aso-ebi squad", colour: "green" },
 ] as const;
 
 const TILTS = ["-rotate-3", "rotate-2", "rotate-3", "-rotate-2"];
@@ -28,7 +28,7 @@ function Polaroid({ photo, caption, index }: { photo?: Photo; caption?: string; 
         />
       ) : (
         <PhotoPlaceholder
-          rays={DEMO_FRAMES[index % DEMO_FRAMES.length].rays}
+          colour={DEMO_FRAMES[index % DEMO_FRAMES.length].colour}
           className="aspect-square text-[min(1.25rem,4.5vw)]"
         />
       )}

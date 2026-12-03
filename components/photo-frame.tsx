@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Photo } from "@/lib/site-schema";
-import { PhotoPlaceholder } from "./photo-placeholder";
+import { PhotoPlaceholder } from "./rays";
 
 /** The hero photo, taped to the poster. Without one, it marks where the photo goes. */
 export function PhotoFrame({ photo }: { photo: Photo | null }) {

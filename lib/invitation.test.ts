@@ -60,9 +60,9 @@ test("aso-ebi order names the group, colour and fabric", () => {
   assert.match(message, /Group: Bride’s family\nColour: Tomato & gold\nFabric: 5 yards of lace/);
 });
 
-test("a Starter site needs no aso-ebi, gifts or playlist", () => {
-  const { asoEbiGroups, gifts, playlistUrl, ...starter } = demoSite;
-  assert.ok(asoEbiGroups && gifts && playlistUrl);
+test("a Starter site needs no aso-ebi, gifts, playlist, film or oriki", () => {
+  const { asoEbiGroups, gifts, playlistUrl, film, oriki, ...starter } = demoSite;
+  assert.ok(asoEbiGroups && gifts && playlistUrl && film && oriki);
   assert.equal(siteSchema.safeParse(starter).success, true);
 });
 

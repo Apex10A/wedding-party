@@ -17,6 +17,127 @@
     "Dance"
   ],
   "rsvpWhatsapp": null,
+  "film": {
+    "presenters": "The Adébáyọ̀ and Ọláwálé families present",
+    "title": "Till jollof do us part",
+    "billing": "Starring Bisola & Tunde, with both families as themselves",
+    "rating": {
+      "big": "O",
+      "small": "for owambe"
+    },
+    "cast": [
+      {
+        "name": "Bisola",
+        "role": "The Bride",
+        "line": "Said yes before he finished the question."
+      },
+      {
+        "name": "Tunde",
+        "role": "The Groom",
+        "line": "Has been practising his prostration since December."
+      },
+      {
+        "name": "Mummy Adébáyọ̀",
+        "role": "The Chief Judge",
+        "line": "Three geles. One day. No apologies."
+      },
+      {
+        "name": "Daddy Ọláwálé",
+        "role": "The Sponsor",
+        "line": "Still asking why there are two caterers."
+      },
+      {
+        "name": "Simi",
+        "role": "The Chief Bridesmaid",
+        "line": "Keeper of the bride’s phone, shoes and secrets."
+      },
+      {
+        "name": "Kunle",
+        "role": "The Best Man",
+        "line": "Lost the ring once. It will not happen again."
+      }
+    ],
+    "credits": [
+      {
+        "job": "Directed by",
+        "name": "Love"
+      },
+      {
+        "job": "Produced by",
+        "name": "Everyone who prayed for us"
+      },
+      {
+        "job": "Stunts",
+        "name": "Tunde, prostrating"
+      },
+      {
+        "job": "Catering",
+        "name": "Three aunties who won’t share the recipe"
+      },
+      {
+        "job": "Soundtrack",
+        "name": "The DJ, with your requests"
+      },
+      {
+        "job": "Crowd control",
+        "name": "The two alagas"
+      },
+      {
+        "job": "Special thanks",
+        "name": "You, for coming"
+      }
+    ],
+    "closing": "After-party? Obviously.",
+    "closingPhrase": {
+      "lang": "yo",
+      "text": "Ẹ jẹ́ ká jọ jó!"
+    },
+    "hashtag": "#BisolaWedsTunde"
+  },
+  "oriki": [
+    {
+      "family": "Adébáyọ̀",
+      "side": "The bride’s family",
+      "lines": [
+        {
+          "lang": "yo",
+          "text": "Ọmọ adé tó bá ayọ̀",
+          "english": "Children of the crown that met joy"
+        },
+        {
+          "lang": "yo",
+          "text": "Ayọ̀ kò ní tán nílé yín",
+          "english": "Joy will never run out in your house"
+        },
+        {
+          "lang": "yo",
+          "text": "Ẹ káàbọ̀, ẹ jókòó, ẹ jẹun",
+          "english": "Welcome, sit down, eat"
+        }
+      ]
+    },
+    {
+      "family": "Ọláwálé",
+      "side": "The groom’s family",
+      "lines": [
+        {
+          "lang": "yo",
+          "text": "Ọmọ ọlá tó wálé",
+          "english": "Children of the honour that came home"
+        },
+        {
+          "lang": "yo",
+          "text": "Ọlá kò ní kúrò nílé yín",
+          "english": "Honour will never leave your house"
+        },
+        {
+          "lang": "yo",
+          "text": "Ẹ wọlé, ẹ jó, ẹ yọ̀",
+          "english": "Come in, dance, rejoice"
+        }
+      ]
+    }
+  ],
   "theme": {
     "yellow": "#FFC93C",
     "ink": "#14110F",

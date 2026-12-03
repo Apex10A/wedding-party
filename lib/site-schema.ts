@@ -62,6 +62,33 @@ const photoSchema = z.strictObject({
   caption: z.string().optional(),
 });
 
+const castMemberSchema = z.strictObject({
+  name: z.string().min(1),
+  role: z.string().min(1),
+  line: z.string().min(1),
+  /** Without a photo, the card shows the person's initial. */
+  photo: photoSchema.optional(),
+});
+
+/** Words for the Nollywood-style title card, cast and credits. */
+const filmSchema = z.strictObject({
+  presenters: z.string().min(1),
+  title: z.string().min(1),
+  billing: z.string().min(1),
+  rating: z.strictObject({ big: z.string().min(1).max(3), small: z.string().min(1) }),
+  cast: z.array(castMemberSchema).min(1),
+  credits: z.array(z.strictObject({ job: z.string().min(1), name: z.string().min(1) })).min(1),
+  closing: z.string().min(1),
+  closingPhrase: localText,
+  hashtag: z.string().regex(/^#\w+$/),
+});
+
+const orikiSchema = z.strictObject({
+  family: z.string().min(1),
+  side: z.string().min(1),
+  lines: z.array(localText.extend({ english: z.string().min(1) })).min(1),
+});
+
 export const siteSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   /** Fictional showcase site: labels invented details in the UI. */
@@ -77,12 +104,14 @@ export const siteSchema = z.object({
   heroPhoto: photoSchema.nullable(),
   rsvpWhatsapp: whatsappNumber,
   events: z.array(eventSchema).min(1),
-  // Optional, because Starter sites have none of these.
+  // Optional from here to the theme, because smaller packages have none of these.
   asoEbiGroups: z.array(asoEbiGroupSchema).default([]),
   gifts: giftsSchema.optional(),
   /** A public Spotify playlist, as copied from Share > Copy link. */
   playlistUrl: z.string().regex(SPOTIFY_PLAYLIST, "Use a Spotify playlist link").optional(),
   gallery: z.array(photoSchema).default([]),
+  film: filmSchema.optional(),
+  oriki: z.array(orikiSchema).default([]),
   theme: themeSchema,
   features: z.strictObject({
     tier: z.enum(TIERS),
@@ -96,5 +125,7 @@ export type Theme = z.infer<typeof themeSchema>;
 export type WeddingEvent = z.infer<typeof eventSchema>;
 export type AsoEbiGroup = z.infer<typeof asoEbiGroupSchema>;
 export type Gifts = z.infer<typeof giftsSchema>;
+export type CastMember = z.infer<typeof castMemberSchema>;
+export type Film = z.infer<typeof filmSchema>;
 export type Photo = z.infer<typeof photoSchema>;
 export type Site = z.infer<typeof siteSchema>;
