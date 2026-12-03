@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import demoSite from "../data/sites/bisola-tunde.json" with { type: "json" };
-import { formatDate, formatTime, timeLeft } from "./dates.ts";
+import { countdown, formatDateLine, formatDay, formatTime, lagosDay } from "./dates.ts";
 import { siteSchema } from "./site-schema.ts";
 import { asoEbiMessage, rsvpMessage, whatsappLink } from "./whatsapp.ts";
 
@@ -17,18 +17,33 @@ test("WhatsApp link without a number opens the contact picker", () => {
 });
 
 test("dates are shown in Nigerian time, whatever offset they are stored in", () => {
-  // Node versions disagree on the comma after the weekday, so allow both.
-  assert.match(formatDate("2027-04-16T23:30:00Z"), /^Saturday,? 17 April 2027$/);
-  assert.equal(formatTime("2027-04-17T09:00:00Z"), "10:00 am");
+  assert.equal(formatDay("2027-02-12T23:30:00Z"), "Sat 13 Feb");
+  assert.equal(formatTime("2027-02-13T11:00:00Z"), "12:00 pm");
 });
 
-test("countdown splits the time left and ends at zero", () => {
-  const target = Date.parse("2027-04-17T10:00:00+01:00");
-  const before = (seconds: number) => timeLeft(target, target - seconds * 1000);
-  assert.deepEqual(before(90_061), { days: 1, hours: 1, minutes: 1, seconds: 1 });
-  assert.deepEqual(before(1), { days: 0, hours: 0, minutes: 0, seconds: 1 });
-  assert.equal(before(0), null);
-  assert.equal(before(-60), null);
+test("the poster date line groups days that share a month", () => {
+  const line = (...days: string[]) => formatDateLine(days.map((day) => `${day}T12:00:00+01:00`));
+  assert.equal(line("2027-02-11", "2027-02-12", "2027-02-13"), "11 · 12 · 13 Feb 2027");
+  assert.equal(line("2027-02-13", "2027-02-13"), "13 Feb 2027");
+  assert.equal(line("2027-02-13", "2027-04-10"), "13 Feb · 10 Apr 2027");
+  assert.equal(line("2026-12-30", "2027-01-02"), "30 Dec 2026 · 2 Jan 2027");
+});
+
+test("countdown counts Nigerian calendar days, then says the party is on, then over", () => {
+  const at = (now: string) =>
+    countdown("2027-02-11T16:00:00+01:00", "2027-02-13T12:00:00+01:00", lagosDay(Date.parse(now)));
+  assert.deepEqual(at("2026-12-03T12:00:00+01:00"), { big: "70", small: "days to go" });
+  assert.deepEqual(at("2027-02-10T23:59:00+01:00"), { big: "1", small: "day to go" });
+  // Midnight in Lagos is still the day before in UTC.
+  assert.deepEqual(at("2027-02-11T00:00:00+01:00"), { big: "Now", small: "party time" });
+  assert.deepEqual(at("2027-02-13T23:59:00+01:00"), { big: "Now", small: "party time" });
+  assert.deepEqual(at("2027-02-14T00:00:00+01:00"), { big: "Just", small: "married" });
+});
+
+test("couple names must be two names, because the hero stacks them", () => {
+  const valid = (coupleNames: string) => siteSchema.safeParse({ ...demoSite, coupleNames }).success;
+  assert.equal(valid("Ṣadé & Ọlájídé"), true);
+  assert.equal(valid("Bisola and Tunde"), false);
 });
 
 test("unsafe map links and local-format phone numbers are rejected", () => {
@@ -41,7 +56,7 @@ test("unsafe map links and local-format phone numbers are rejected", () => {
 
 test("aso-ebi order names the group, colour and fabric", () => {
   const message = asoEbiMessage("Bisola & Tunde", demoSite.asoEbiGroups[0]);
-  assert.match(message, /Group: Bride’s family\nColour: Wine\nFabric: 5 yards of lace/);
+  assert.match(message, /Group: Bride’s family\nColour: Tomato & gold\nFabric: 5 yards of lace/);
 });
 
 test("a Starter site needs no aso-ebi, gifts or playlist", () => {

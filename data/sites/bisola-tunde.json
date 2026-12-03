@@ -3,12 +3,19 @@
   "isDemo": true,
   "coupleNames": "Bisola & Tunde",
   "hostLine": "The Adébáyọ̀ family of Akure and the Ọláwálé family of Lagos invite you to celebrate the wedding of their children",
-  "heroArt": {
-    "src": "/art/couple.svg",
-    "alt": "Illustration of the couple: the bride in an orange gele, lace and coral beads, holding a feather fan, and the groom in an ivory agbada and burgundy fila",
-    "width": 520,
-    "height": 762
+  "heroPhoto": null,
+  "greeting": {
+    "lang": "yo",
+    "text": "Ẹ kú àbọ̀ sí ìgbéyàwó wa"
   },
+  "tagline": "Come hungry. Come dressed. Come ready to dance.",
+  "marquee": [
+    "Owambe",
+    "Amala",
+    "Jollof",
+    "Spray",
+    "Dance"
+  ],
   "rsvpWhatsapp": null,
   "theme": {
     "yellow": "#FFC93C",
@@ -26,68 +33,80 @@
     {
       "kind": "introduction",
       "title": "Introduction",
-      "startsAt": "2027-02-13T13:00:00+01:00",
-      "venue": "The Adébáyọ̀ family home, Akure",
+      "localTitle": {
+        "lang": "yo",
+        "text": "Mọ̀ mí, n mọ̀ ọ́"
+      },
+      "startsAt": "2027-02-11T16:00:00+01:00",
+      "venue": "The Adébáyọ̀ family compound",
+      "city": "Akure",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Akure%2C+Ondo+State%2C+Nigeria",
-      "dressCode": "Smart native, in any colour you like",
+      "dressCode": "Smart native, any colour you like",
       "note": "Tunde’s people come to greet Bisola’s people. Family and close friends only.",
       "sort": 1
     },
     {
       "kind": "traditional",
       "title": "Traditional engagement",
-      "startsAt": "2027-04-10T11:00:00+01:00",
-      "venue": "Ìmọ́lẹ̀ Gardens Hall, Akure",
+      "localTitle": {
+        "lang": "yo",
+        "text": "Ìdána"
+      },
+      "startsAt": "2027-02-12T11:00:00+01:00",
+      "venue": "Ìmọ́lẹ̀ Gardens Hall",
+      "city": "Akure",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Akure%2C+Ondo+State%2C+Nigeria",
-      "dressCode": "Aso oke, lace or ankara, with gele and fila in burgundy or gold",
-      "note": "Prostrating, the proposal letter, two alagas and plenty of jollof. Come hungry.",
+      "dressCode": "Your aso-ebi, with gele or fila",
+      "note": "Prostrating, the proposal letter, two alagas and plenty of jollof.",
       "sort": 2
     },
     {
       "kind": "white",
       "title": "White wedding",
-      "startsAt": "2027-04-17T10:00:00+01:00",
-      "venue": "Chapel of the Morning Star, Lagos, then Iyùn Hall for the reception",
+      "localTitle": {
+        "lang": "yo",
+        "text": "Ìgbéyàwó"
+      },
+      "startsAt": "2027-02-13T12:00:00+01:00",
+      "venue": "Chapel of the Morning Star, then Iyùn Hall",
+      "city": "Lagos",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lagos%2C+Nigeria",
-      "dressCode": "Formal. Suits, gowns or full native, with a touch of emerald",
-      "note": "10 a.m. means 10 a.m. Please leave African time at home.",
+      "dressCode": "Suits, gowns or full native, with a touch of gold",
+      "note": "12 noon means 12 noon. Please leave African time at home.",
       "sort": 3
     }
   ],
   "asoEbiGroups": [
     {
       "name": "Bride’s family",
-      "colourName": "Wine",
-      "colourHex": "#7A1F35",
-      "fabric": "lace",
+      "colourName": "Tomato & gold",
+      "stripes": [
+        "#C23A1F",
+        "#FFC93C"
+      ],
       "fabricNote": "5 yards of lace with gele, ₦85,000",
       "vendorName": "Alásọ Textiles (demo)",
       "vendorWhatsapp": null
     },
     {
       "name": "Groom’s family",
-      "colourName": "Emerald",
-      "colourHex": "#0E6B50",
-      "fabric": "aso-oke",
+      "colourName": "Green & gold",
+      "stripes": [
+        "#0A5C36",
+        "#FFC93C"
+      ],
       "fabricNote": "Aso oke set with fila or gele, ₦95,000",
       "vendorName": "Alásọ Textiles (demo)",
       "vendorWhatsapp": null
     },
     {
-      "name": "Friends of the couple",
-      "colourName": "Marigold",
-      "colourHex": "#D99A1C",
-      "fabric": "ankara",
+      "name": "Friends & well-wishers",
+      "colourName": "Black & gold",
+      "stripes": [
+        "#14110F",
+        "#FFC93C"
+      ],
       "fabricNote": "6 yards of ankara, ₦30,000",
-      "vendorName": "Òwú Fabrics (demo)",
-      "vendorWhatsapp": null
-    },
-    {
-      "name": "Colleagues and church",
-      "colourName": "Indigo",
-      "colourHex": "#27407A",
-      "fabric": "adire",
-      "fabricNote": "5 yards of hand-dyed adire, ₦40,000",
       "vendorName": "Òwú Fabrics (demo)",
       "vendorWhatsapp": null
     }

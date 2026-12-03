@@ -34,6 +34,16 @@
   --text-label--line-height: 1.4;
   --text-label--letter-spacing: 0.12em;
 
+  --shadow-poster: 8px 8px 0 var(--theme-ink); /* hard shadow, no blur */
+
+  --animate-marquee: marquee 90s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
   --spacing-gutter: 1.25rem; /* page side padding */
   --spacing-section: clamp(3.5rem, 12vw, 7rem); /* space above and below a section */
 
@@ -63,52 +73,13 @@
   }
 }
 
-/* Zigzag right edge, as fabric sellers cut samples with pinking shears. */
-@utility pinked-edge {
-  mask: conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / 100% 14px;
-}
-
 /* Custom CSS must use --theme-*: `@theme inline` never outputs the --color-* names. */
 
-/* Soft vertical shadows that turn flat cloth into hanging folds. */
-@utility curtain-folds {
-  background: repeating-linear-gradient(
-    90deg,
-    --alpha(var(--theme-ink) / 60%) 0,
-    transparent 22px,
-    --alpha(var(--theme-cream) / 18%) 40px,
-    transparent 58px,
-    --alpha(var(--theme-ink) / 60%) 84px
+/* Rays behind the placeholder photo, like an old party flyer. */
+@utility sunburst {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 60%,
+    var(--theme-tomato) 0 10deg,
+    var(--theme-yellow) 10deg 20deg
   );
-}
-
-/* Stage backdrop: a warm spotlight over plain burgundy drapes. */
-@utility stage-backdrop {
-  background:
-    radial-gradient(
-      ellipse 62% 30% at 50% 58%,
-      --alpha(color-mix(in srgb, var(--theme-cream), var(--theme-yellow) 45%) / 85%),
-      --alpha(color-mix(in srgb, var(--theme-cream), var(--theme-yellow) 45%) / 45%) 45%,
-      transparent
-    ),
-    repeating-linear-gradient(
-      90deg,
-      --alpha(var(--theme-ink) / 45%) 0,
-      transparent 16px,
-      --alpha(var(--theme-cream) / 7%) 26px,
-      --alpha(var(--theme-ink) / 45%) 48px
-    ),
-    var(--theme-ink);
-}
-
-/* Strands of fairy lights, fading out towards the edges. */
-@utility fairy-lights {
-  background: radial-gradient(
-      circle,
-      var(--theme-cream) 0 1px,
-      --alpha(var(--theme-yellow) / 60%) 2px,
-      transparent 5px
-    )
-    50% 0 / 34px 26px;
-  mask: radial-gradient(ellipse 85% 34% at 50% 66%, #000 50%, #0000);
 }

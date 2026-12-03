@@ -1,15 +1,14 @@
 import type { Site } from "@/lib/site-schema";
-import { BookletSection } from "./booklet-section";
+import { PosterSection } from "./poster-section";
 import { Playlist } from "./playlist";
 
 export function MusicSection({ site }: { site: Site }) {
   return (
-    <BookletSection
+    <PosterSection
       id="music"
       title="Warm up for the dance floor"
       feature="music"
       features={site.features}
-      band="emerald"
       colours="bg-cream text-ink"
     >
       <p className="max-w-md text-lg text-pretty">
@@ -17,6 +16,6 @@ export function MusicSection({ site }: { site: Site }) {
         take a few seconds to appear.
       </p>
       <Playlist songs={site.playlist} />
-    </BookletSection>
+    </PosterSection>
   );
 }

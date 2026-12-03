@@ -1,16 +1,15 @@
 import type { Gifts, Site } from "@/lib/site-schema";
-import { BookletSection } from "./booklet-section";
+import { PosterSection } from "./poster-section";
 import { CopyButton } from "./copy-button";
 import { SprayStage } from "./spray-stage";
 
 export function GiftsSection({ site, gifts }: { site: Site; gifts: Gifts }) {
   return (
-    <BookletSection
+    <PosterSection
       id="gifts"
       title="Spray and bless us"
       feature="gifts"
       features={site.features}
-      band="ivory"
       colours="bg-green text-cream"
     >
       <SprayStage coupleNames={site.coupleNames} />
@@ -27,6 +26,6 @@ export function GiftsSection({ site, gifts }: { site: Site; gifts: Gifts }) {
       </dl>
       <CopyButton value={gifts.accountNumber} label="Copy account number" />
       {site.isDemo && <p>Demo: this is not a real account. Please don’t send money.</p>}
-    </BookletSection>
+    </PosterSection>
   );
 }
