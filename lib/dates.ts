@@ -1,11 +1,13 @@
 // Weddings happen in Nigeria, so show Nigerian time wherever the guest or server is.
 const TIME_ZONE = "Africa/Lagos";
+const LAGOS_OFFSET_MS = 3_600_000; // UTC+1 all year: Nigeria has no daylight saving
+const DAY_MS = 86_400_000;
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: TIME_ZONE,
-  weekday: "long",
+  weekday: "short",
   day: "numeric",
-  month: "long",
+  month: "short",
   year: "numeric",
 });
 const timeFormat = new Intl.DateTimeFormat("en-GB", {
@@ -15,19 +17,42 @@ const timeFormat = new Intl.DateTimeFormat("en-GB", {
   hour12: true,
 });
 
-export const formatDate = (iso: string) => dateFormat.format(new Date(iso));
+/** Read piece by piece, because browsers disagree on the commas in between. */
+function dateParts(iso: string) {
+  const parts = dateFormat.formatToParts(new Date(iso));
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+  return { weekday: get("weekday"), day: get("day"), month: get("month"), year: get("year") };
+}
+
+/** "Sat 13 Feb" */
+export function formatDay(iso: string): string {
+  const { weekday, day, month } = dateParts(iso);
+  return `${weekday} ${day} ${month}`;
+}
+
 export const formatTime = (iso: string) => timeFormat.format(new Date(iso));
 
-export type TimeLeft = { days: number; hours: number; minutes: number; seconds: number };
+/** Every wedding day in one line: "11 · 12 · 13 Feb 2027". Expects dates in order. */
+export function formatDateLine(isos: string[]): string {
+  const dates = isos.map(dateParts);
+  const labels = dates.map(({ day, month, year }, i) => {
+    const next = dates[i + 1];
+    // Month and year are only written where they are about to change.
+    if (next?.year !== year) return `${day} ${month} ${year}`;
+    if (next.month !== month) return `${day} ${month}`;
+    return day === next.day ? null : day;
+  });
+  return labels.filter((label) => label !== null).join(" · ");
+}
 
-/** Time left until a moment, or null once it has arrived. */
-export function timeLeft(targetMs: number, nowMs: number): TimeLeft | null {
-  const total = Math.ceil((targetMs - nowMs) / 1000);
-  if (total <= 0) return null;
-  return {
-    days: Math.floor(total / 86_400),
-    hours: Math.floor(total / 3_600) % 24,
-    minutes: Math.floor(total / 60) % 60,
-    seconds: total % 60,
-  };
+/** Number of the calendar day in Nigeria. Subtract two to get the days between. */
+export const lagosDay = (ms: number) => Math.floor((ms + LAGOS_OFFSET_MS) / DAY_MS);
+
+/** Text for the round hero sticker: before, during and after the celebrations. */
+export function countdown(firstIso: string, lastIso: string, today: number) {
+  const days = lagosDay(Date.parse(firstIso)) - today;
+  if (days > 0) return { big: String(days), small: days === 1 ? "day to go" : "days to go" };
+  if (today <= lagosDay(Date.parse(lastIso))) return { big: "Now", small: "party time" };
+  return { big: "Just", small: "married" };
 }

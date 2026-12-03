@@ -6,5 +6,7 @@ import { siteSchema, type Site } from "./site-schema.ts";
  * Supabase query. It is async already so that callers won't have to change.
  */
 export async function getSite(): Promise<Site> {
-  return siteSchema.parse(demoSite);
+  const site = siteSchema.parse(demoSite);
+  // Every section expects the events in order.
+  return { ...site, events: site.events.toSorted((a, b) => a.sort - b.sort) };
 }

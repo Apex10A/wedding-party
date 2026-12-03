@@ -47,7 +47,7 @@ export function SprayStage({ coupleNames }: { coupleNames: string }) {
   return (
     <div className="flex w-full flex-col items-center gap-5">
       <div className="@container-size relative h-80 w-full overflow-hidden border-4 border-yellow bg-ink">
-        <p className="absolute inset-x-0 top-[22%] font-display uppercase text-5xl leading-tight text-yellow sm:text-6xl">
+        <p className="absolute inset-x-0 top-[22%] text-center font-display uppercase text-5xl leading-tight text-yellow sm:text-6xl">
           {coupleNames.replace("& ", "&\u00a0")}
         </p>
         <div aria-hidden="true">

@@ -12,14 +12,19 @@ export const themeSchema = z.strictObject({
   cream: hexColour,
 });
 
+/** A phrase in a Nigerian language. `lang` tells screen readers how to say it. */
+const localText = z.strictObject({ lang: z.enum(["yo", "ig", "ha"]), text: z.string().min(1) });
+
 export const EVENT_KINDS = ["introduction", "traditional", "white"] as const;
 
 export const eventSchema = z.strictObject({
   kind: z.enum(EVENT_KINDS),
   title: z.string().min(1),
+  localTitle: localText.optional(),
   // The offset is required, so a time can never be read in the server's zone.
   startsAt: z.iso.datetime({ offset: true }),
   venue: z.string().min(1),
+  city: z.string().min(1),
   // https only: this becomes a link, and a "javascript:" URL would run code.
   mapUrl: z.url({ protocol: /^https$/ }),
   dressCode: z.string().min(1),
@@ -30,14 +35,11 @@ export const eventSchema = z.strictObject({
 // International format, digits only (2348012345678). Null: guest picks a contact.
 const whatsappNumber = z.string().regex(/^[1-9]\d{9,14}$/).nullable();
 
-export const FABRICS = ["lace", "aso-oke", "ankara", "adire"] as const;
-
 export const asoEbiGroupSchema = z.strictObject({
   name: z.string().min(1),
   colourName: z.string().min(1),
-  colourHex: hexColour,
-  /** Picks the pattern drawn on the swatch. */
-  fabric: z.enum(FABRICS),
+  /** The two colours of the striped swatch. */
+  stripes: z.tuple([hexColour, hexColour]),
   fabricNote: z.string().min(1),
   vendorName: z.string().min(1),
   vendorWhatsapp: whatsappNumber,
@@ -61,15 +63,22 @@ export const siteSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   /** Fictional showcase site: labels invented details in the UI. */
   isDemo: z.boolean().default(false),
-  coupleNames: z.string().min(1),
+  // The poster hero puts each name on its own line, so it needs exactly two.
+  coupleNames: z.string().regex(/^[^&]+ & [^&]+$/, "Use the form: Name & Name"),
   hostLine: z.string().min(1),
-  /** Full-length cut-out of the couple: an illustration or a photo with no background. */
-  heroArt: z.strictObject({
-    src: z.string().startsWith("/art/"),
-    alt: z.string().min(1),
-    width: z.int().positive(),
-    height: z.int().positive(),
-  }),
+  greeting: localText,
+  tagline: z.string().min(1),
+  /** Words in the scrolling strip at the top. */
+  marquee: z.array(z.string().min(1)).min(1),
+  /** Null: the demo shows a "Your photo here" frame, a client site shows no frame. */
+  heroPhoto: z
+    .strictObject({
+      src: z.string().startsWith("/photos/"),
+      alt: z.string().min(1),
+      width: z.int().positive(),
+      height: z.int().positive(),
+    })
+    .nullable(),
   rsvpWhatsapp: whatsappNumber,
   events: z.array(eventSchema).min(1),
   // Optional, because Starter sites have none of these.
