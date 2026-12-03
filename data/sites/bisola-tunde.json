@@ -8,13 +8,6 @@
     "width": 960,
     "height": 1200
   },
-  "marquee": [
-    "Owambe",
-    "Amala",
-    "Jollof",
-    "Spray",
-    "Dance"
-  ],
   "rsvpWhatsapp": null,
   "gallery": [
     {
@@ -117,8 +110,20 @@
         "name": "Everyone who prayed for us"
       },
       {
+        "job": "Stunts",
+        "name": "Tunde, prostrating"
+      },
+      {
         "job": "Catering",
         "name": "Three aunties who won’t share the recipe"
+      },
+      {
+        "job": "Crowd control",
+        "name": "The two alagas"
+      },
+      {
+        "job": "Soundtrack",
+        "name": "The DJ, with your requests"
       },
       {
         "job": "Special thanks",
@@ -176,7 +181,7 @@
   "features": {
     "tier": "premium",
     "overrides": {},
-    "showTierTags": true
+    "showTierTags": false
   },
   "events": [
     {
@@ -214,10 +219,10 @@
   "asoEbiGroups": [
     {
       "name": "Bride’s family",
-      "colourName": "Tomato & gold",
+      "colourName": "Red & gold",
       "stripes": [
-        "#C23A1F",
-        "#FFC93C"
+        "#8F1D2C",
+        "#D9A441"
       ],
       "fabricNote": "Lace and gele, ₦85,000",
       "vendorName": "Alásọ Textiles (demo)",
@@ -227,10 +232,10 @@
       "name": "Groom’s family",
       "colourName": "Green & gold",
       "stripes": [
-        "#0A5C36",
-        "#FFC93C"
+        "#5C5B2A",
+        "#C98F1E"
       ],
-      "fabricNote": "Aso oke, ₦95,000",
+      "fabricNote": "Lace and aso oke, ₦95,000",
       "vendorName": "Alásọ Textiles (demo)",
       "vendorWhatsapp": null
     },
@@ -239,9 +244,9 @@
       "colourName": "Black & gold",
       "stripes": [
         "#14110F",
-        "#FFC93C"
+        "#B98A4A"
       ],
-      "fabricNote": "Ankara, ₦30,000",
+      "fabricNote": "Beaded lace, ₦60,000",
       "vendorName": "Òwú Fabrics (demo)",
       "vendorWhatsapp": null
     }

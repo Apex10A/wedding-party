@@ -84,7 +84,7 @@ export default async function StyleGuide() {
               <span>
                 {feature}: {isFeatureEnabled(site.features, feature) ? "on" : "off"}
               </span>
-              {site.features.showTierTags && <TierTag tier={FEATURE_TIERS[feature]} />}
+              <TierTag tier={FEATURE_TIERS[feature]} />
             </li>
           ))}
         </ul>

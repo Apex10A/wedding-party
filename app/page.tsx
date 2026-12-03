@@ -5,7 +5,6 @@ import { DjCard } from "@/components/dj-card";
 import { EventsSection } from "@/components/events-section";
 import { GallerySection } from "@/components/gallery-section";
 import { Hero } from "@/components/hero";
-import { Marquee } from "@/components/marquee";
 import { OrikiSection } from "@/components/oriki-section";
 import { RsvpSection } from "@/components/rsvp-section";
 import { SprayCard } from "@/components/spray-card";
@@ -22,7 +21,6 @@ export default async function Invitation() {
 
   return (
     <>
-      <Marquee words={site.marquee} />
       {isFeatureEnabled(site.features, "hero") && <Hero site={site} />}
       <main>
         {isFeatureEnabled(site.features, "oriki") && site.oriki.length > 0 && (

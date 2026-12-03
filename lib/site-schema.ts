@@ -36,12 +36,22 @@ export const eventSchema = z.strictObject({
 // International format, digits only (2348012345678). Null: guest picks a contact.
 const whatsappNumber = z.string().regex(/^[1-9]\d{9,14}$/).nullable();
 
+const photoSchema = z.strictObject({
+  src: z.string().startsWith("/photos/"),
+  alt: z.string().min(1),
+  width: z.int().positive(),
+  height: z.int().positive(),
+  caption: z.string().optional(),
+});
+
 export const asoEbiGroupSchema = z.strictObject({
   name: z.string().min(1),
   colourName: z.string().min(1),
   /** The two colours of the striped swatch. */
   stripes: z.tuple([hexColour, hexColour]),
   fabricNote: z.string().min(1),
+  /** The outfit, from the neck down. Portrait, 4:5. Without one, the card shows only stripes. */
+  photo: photoSchema.optional(),
   vendorName: z.string().min(1),
   vendorWhatsapp: whatsappNumber,
 });
@@ -51,14 +61,6 @@ export const giftsSchema = z.strictObject({
   accountName: z.string().min(1),
   // Nigerian (NUBAN) account numbers are always 10 digits.
   accountNumber: z.string().regex(/^\d{10}$/),
-});
-
-const photoSchema = z.strictObject({
-  src: z.string().startsWith("/photos/"),
-  alt: z.string().min(1),
-  width: z.int().positive(),
-  height: z.int().positive(),
-  caption: z.string().optional(),
 });
 
 const castMemberSchema = z.strictObject({
@@ -94,8 +96,6 @@ export const siteSchema = z.object({
   coupleNames: z.string().regex(/^[^&]+ & [^&]+$/, "Use the form: Name & Name"),
   /** For parents who want their names on the invitation. Shown under the hero photo. */
   hostLine: z.string().optional(),
-  /** Words in the scrolling strip at the top. */
-  marquee: z.array(z.string().min(1)).min(1),
   /** Null: the demo shows a "Your photo here" frame, a client site shows no frame. */
   heroPhoto: photoSchema.nullable(),
   rsvpWhatsapp: whatsappNumber,
