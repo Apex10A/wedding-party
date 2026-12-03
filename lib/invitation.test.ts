@@ -5,7 +5,7 @@ import { countdown, formatDateLine, formatDay, formatTime, lagosDay } from "./da
 import { siteSchema } from "./site-schema.ts";
 import { ogText } from "./og-text.ts";
 import { playlistUri } from "./spotify.ts";
-import { asoEbiMessage, rsvpMessage, whatsappLink } from "./whatsapp.ts";
+import { rsvpMessage, whatsappLink } from "./whatsapp.ts";
 
 test("WhatsApp link carries the whole message, including & and line breaks", () => {
   const message = rsvpMessage("Bisola & Tunde");
@@ -54,11 +54,6 @@ test("unsafe map links and local-format phone numbers are rejected", () => {
   assert.equal(siteSchema.safeParse({ ...demoSite, events: unsafe }).success, false);
   const local = { ...demoSite, rsvpWhatsapp: "08012345678" };
   assert.equal(siteSchema.safeParse(local).success, false);
-});
-
-test("aso-ebi order names the group, colour and fabric", () => {
-  const message = asoEbiMessage("Bisola & Tunde", demoSite.asoEbiGroups[0]);
-  assert.match(message, /Group: Bride’s family\nColour: Red & gold\nFabric: Lace and gele/);
 });
 
 test("a Starter site needs no aso-ebi, gifts, playlist, film or oriki", () => {

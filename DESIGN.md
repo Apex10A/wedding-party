@@ -36,12 +36,12 @@ Contrast rules (all text must pass 4.5:1):
 2. Sticker: rotated label (-4deg or +10deg), flat colour, Anton text. Used for "WE'RE GETTING MARRIED!" and the round "71 DAYS TO GO".
 3. Ticket (event card): 2px ink border, coloured body, dashed perforation line, two half-circle notches at the perforation in the page background colour.
    Top: "DAY ONE" label, event title, venue. Bottom stub: date/time and "Open map". Colours: cream, green, tomato in order.
-4. Colour card (aso-ebi): cream card with a 4:5 photo of the outfit from the neck down (the cloth is the focus, not the person), a striped strip in its two colours, group label, colour name in Anton, fabric and price, "Order" button to WhatsApp. Photo beside the text on phones, above it on wide screens.
+4. Colour card (aso-ebi): cream card with a 4:5 photo of the outfit from the neck down (the cloth is the focus, not the person), a striped strip in its two colours, group label, colour name in Anton, fabric and price, "Order" button that opens a pop-up form (name, phone, how many sets). Photo beside the text on phones, above it on wide screens.
 5. Spray card: green card, yellow Anton title, a wad of notes to flick upwards, and an "TAP TO SPRAY" button for anyone who can't swipe. Invented notes (green rectangles with a gold border and the couple's initials) fly and fall. Respect reduced motion.
 6. Music, in two parts:
    - Vinyl sticker in the hero: a play button that opens Spotify's compact player, docked at the bottom of the screen with a close button. The record spins only while music plays. Never autoplay, never hide or cover the player, and leave room below the page for it.
    - DJ request card further down: ink card with the song request form, saving to Supabase.
-7. RSVP: Standard and Premium get a short form (coming or not, name, how many, message). Starter gets a full-width WhatsApp button, ink with yellow Anton text and a bubble icon.
+7. RSVP: Standard and Premium get a short form (coming or not, name, how many, message). Starter gets a full-width WhatsApp button, ink with yellow Anton text and a bubble icon. A sent RSVP or order is replaced by a green card that slams down, with its words landing one by one and paper flying out (no paper for "I can't").
 8. Tier tag: small outlined pill ("Starter", "Standard", "Premium"). Off for now. Set `showTierTags` to true in the site's JSON to show a client what each package includes.
 9. Personal guest link card: dashed ink border on cream, "WELCOME, AUNTY BISI." in Anton.
 10. Credits (Premium): ink band, big Nollywood-style credits that roll for about 25 seconds through a window 80% of the screen tall, starting once it fills most of the screen, then "AFTER-PARTY? OBVIOUSLY."

@@ -1,25 +1,15 @@
 "use client";
 
 import { sendRsvp } from "@/app/actions";
+import { FIELD, LABEL } from "./form-field";
 import { RobotTrap } from "./robot-trap";
+import { SentCard } from "./sent-card";
 import { useSendForm } from "./use-send-form";
-
-const FIELD = "mt-2 block min-h-12 w-full border-2 border-ink bg-cream px-3.5 text-base font-medium tracking-normal";
-const LABEL = "text-label font-bold uppercase";
 
 export function RsvpForm() {
   const { state, isSending, formProps } = useSendForm(sendRsvp);
 
-  if (state.status === "sent") {
-    return (
-      <p
-        role="status"
-        className="w-full max-w-xl -rotate-1 border-2 border-ink bg-green p-6 font-display text-ticket leading-marks wrap-break-word text-cream uppercase shadow-poster"
-      >
-        {state.message}
-      </p>
-    );
-  }
+  if (state.status === "sent") return <SentCard {...state} />;
 
   return (
     // overflow-x-clip keeps the robot trap from widening the page.

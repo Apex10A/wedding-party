@@ -14,7 +14,7 @@ export function AsoEbiSection({ site }: { site: Site }) {
       <ul className="grid w-full gap-4 lg:grid-cols-3">
         {site.asoEbiGroups.map((group) => (
           <li key={group.name}>
-            <ColourCard group={group} coupleNames={site.coupleNames} />
+            <ColourCard group={group} />
           </li>
         ))}
       </ul>

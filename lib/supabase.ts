@@ -36,6 +36,9 @@ export async function callFunction(name: string, args: object): Promise<unknown>
   return (await post(`rpc/${name}`, args)).json();
 }
 
-export async function insertRow(table: "rsvps" | "song_requests", row: object): Promise<void> {
+/** Tables guests may add to. */
+export type GuestTable = "rsvps" | "song_requests" | "aso_ebi_orders";
+
+export async function insertRow(table: GuestTable, row: object): Promise<void> {
   await post(table, row);
 }

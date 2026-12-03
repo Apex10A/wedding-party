@@ -49,7 +49,7 @@ Everything is controlled by per-client feature flags stored in Supabase (`sites.
 | Hero photo | yes | yes | yes |
 | Event chapters (introduction / traditional / white wedding) with map links | yes | yes | yes |
 | Dress code + WhatsApp RSVP button | yes | yes | yes |
-| Aso-ebi cards by group (swatch, colour name, vendor, WhatsApp order button) | | yes | yes |
+| Aso-ebi cards by group (outfit, colour name, price, order form the couple sees in their dashboard) | | yes | yes |
 | Gifts page + "spray" animation + account details | | yes | yes |
 | Photo gallery | | yes | yes |
 | Music: playlist embed + song-request form for the DJ | | yes | yes |
@@ -72,14 +72,15 @@ Tier tags ("Starter" / "Standard" / "Premium") can label each section so a clien
 - `guests(id, site_id, name, token, group_id, rsvp_status, party_size, created_at)`: `token` is unguessable and used for personal links
 - `rsvps(id, site_id, guest_id nullable, name, attending, party_size, message, created_at)`
 - `song_requests(id, site_id, guest_name, song, artist, created_at)`
+- `aso_ebi_orders(id, site_id, group_name, details, name, phone, quantity, created_at)`
 - `site_images`: each uploaded photo and its role. Not created yet: it comes with the photo upload page
 
 The real tables and rules are in `supabase/migrations/`.
 
 **RLS**
 
-- Guests/visitors can only INSERT `rsvps` and `song_requests` for a site, and read public site data.
-- Only the couple (authenticated owner) can read the guest list, RSVPs and song requests.
+- Guests/visitors can only INSERT `rsvps`, `song_requests` and `aso_ebi_orders` for a site, and read public site data.
+- Only the couple (authenticated owner) can read the guest list, RSVPs, song requests and orders.
 - No service-role key in the browser.
 
 ## Build order
