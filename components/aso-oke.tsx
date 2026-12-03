@@ -25,7 +25,7 @@ function Stripe({ x, width, className }: { x: number; width: number; className: 
 }
 
 const VARIANTS = ["gold", "emerald", "ivory"] as const;
-type Variant = (typeof VARIANTS)[number];
+export type ClothVariant = (typeof VARIANTS)[number];
 
 const tile = { width: STRIP, height: TILE_HEIGHT, patternUnits: "userSpaceOnUse" } as const;
 
@@ -119,6 +119,6 @@ export function AsoOkeShawl({ className }: { className: string }) {
 }
 
 /** One strip laid sideways, used as a divider between chapters. */
-export function AsoOkeBand({ variant }: { variant: Variant }) {
+export function AsoOkeBand({ variant }: { variant: ClothVariant }) {
   return <Cloth fill={`cloth-${variant}-across`} className="h-14" />;
 }

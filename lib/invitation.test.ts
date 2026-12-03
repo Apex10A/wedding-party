@@ -3,7 +3,7 @@ import { test } from "node:test";
 import demoSite from "../data/sites/bisola-tunde.json" with { type: "json" };
 import { formatDate, formatTime, timeLeft } from "./dates.ts";
 import { siteSchema } from "./site-schema.ts";
-import { rsvpMessage, whatsappLink } from "./whatsapp.ts";
+import { asoEbiMessage, rsvpMessage, whatsappLink } from "./whatsapp.ts";
 
 test("WhatsApp link carries the whole message, including & and line breaks", () => {
   const message = rsvpMessage("Bisola & Tunde");
@@ -37,4 +37,22 @@ test("unsafe map links and local-format phone numbers are rejected", () => {
   assert.equal(siteSchema.safeParse({ ...demoSite, events: unsafe }).success, false);
   const local = { ...demoSite, rsvpWhatsapp: "08012345678" };
   assert.equal(siteSchema.safeParse(local).success, false);
+});
+
+test("aso-ebi order names the group, colour and fabric", () => {
+  const message = asoEbiMessage("Bisola & Tunde", demoSite.asoEbiGroups[0]);
+  assert.match(message, /Group: Bride’s family\nColour: Wine\nFabric: 5 yards of lace/);
+});
+
+test("a Starter site needs no aso-ebi, gifts or playlist", () => {
+  const { asoEbiGroups, gifts, playlist, ...starter } = demoSite;
+  assert.ok(asoEbiGroups && gifts && playlist);
+  assert.equal(siteSchema.safeParse(starter).success, true);
+});
+
+test("a mistyped account number or YouTube ID is rejected", () => {
+  const gifts = { ...demoSite.gifts, accountNumber: "012345678" };
+  assert.equal(siteSchema.safeParse({ ...demoSite, gifts }).success, false);
+  const playlist = [{ ...demoSite.playlist[0], youtubeId: "https://youtu.be/x" }];
+  assert.equal(siteSchema.safeParse({ ...demoSite, playlist }).success, false);
 });

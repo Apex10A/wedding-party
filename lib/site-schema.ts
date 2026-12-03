@@ -27,15 +27,48 @@ export const eventSchema = z.strictObject({
   sort: z.int(),
 });
 
+// International format, digits only (2348012345678). Null: guest picks a contact.
+const whatsappNumber = z.string().regex(/^[1-9]\d{9,14}$/).nullable();
+
+export const FABRICS = ["lace", "aso-oke", "ankara", "adire"] as const;
+
+export const asoEbiGroupSchema = z.strictObject({
+  name: z.string().min(1),
+  colourName: z.string().min(1),
+  colourHex: hexColour,
+  /** Picks the pattern drawn on the swatch. */
+  fabric: z.enum(FABRICS),
+  fabricNote: z.string().min(1),
+  vendorName: z.string().min(1),
+  vendorWhatsapp: whatsappNumber,
+});
+
+export const giftsSchema = z.strictObject({
+  message: z.string().min(1),
+  bankName: z.string().min(1),
+  accountName: z.string().min(1),
+  // Nigerian (NUBAN) account numbers are always 10 digits.
+  accountNumber: z.string().regex(/^\d{10}$/),
+});
+
+export const songSchema = z.strictObject({
+  title: z.string().min(1),
+  artist: z.string().min(1),
+  youtubeId: z.string().regex(/^[\w-]{11}$/),
+});
+
 export const siteSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   /** Fictional showcase site: labels invented details in the UI. */
   isDemo: z.boolean().default(false),
   coupleNames: z.string().min(1),
   hostLine: z.string().min(1),
-  /** International format, digits only (2348012345678). Null: guest picks a contact. */
-  rsvpWhatsapp: z.string().regex(/^[1-9]\d{9,14}$/).nullable(),
+  rsvpWhatsapp: whatsappNumber,
   events: z.array(eventSchema).min(1),
+  // Optional, because Starter sites have none of these.
+  asoEbiGroups: z.array(asoEbiGroupSchema).default([]),
+  gifts: giftsSchema.optional(),
+  playlist: z.array(songSchema).default([]),
   theme: themeSchema,
   features: z.strictObject({
     tier: z.enum(TIERS),
@@ -47,4 +80,7 @@ export const siteSchema = z.object({
 
 export type Theme = z.infer<typeof themeSchema>;
 export type WeddingEvent = z.infer<typeof eventSchema>;
+export type AsoEbiGroup = z.infer<typeof asoEbiGroupSchema>;
+export type Gifts = z.infer<typeof giftsSchema>;
+export type Song = z.infer<typeof songSchema>;
 export type Site = z.infer<typeof siteSchema>;

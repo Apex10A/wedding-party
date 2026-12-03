@@ -28,6 +28,19 @@
       transform: translateY(-100%);
     }
   }
+
+  /* Thrown up past the names, then flutters down to wherever the note's own
+     transform puts it. cqw/cqh are percentages of the stage. */
+  --animate-spray: spray 2.4s cubic-bezier(0.25, 0.6, 0.4, 1) backwards;
+
+  @keyframes spray {
+    from {
+      transform: translate(var(--from-x), 105cqh) scale(0.5);
+    }
+    35% {
+      transform: translate(var(--peak-x), var(--peak-y)) rotate3d(1, 0.5, 0.3, 300deg);
+    }
+  }
 }
 
 @layer base {
@@ -40,4 +53,9 @@
     outline: 3px solid currentColor;
     outline-offset: 3px;
   }
+}
+
+/* Zigzag right edge, as fabric sellers cut samples with pinking shears. */
+@utility pinked-edge {
+  mask: conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) 0 0 / 100% 14px;
 }

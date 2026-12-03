@@ -47,5 +47,91 @@
       "note": "10 a.m. means 10 a.m. Please leave African time at home.",
       "sort": 3
     }
+  ],
+  "asoEbiGroups": [
+    {
+      "name": "Bride’s family",
+      "colourName": "Wine",
+      "colourHex": "#7A1F35",
+      "fabric": "lace",
+      "fabricNote": "5 yards of lace with gele, ₦85,000",
+      "vendorName": "Alásọ Textiles (demo)",
+      "vendorWhatsapp": null
+    },
+    {
+      "name": "Groom’s family",
+      "colourName": "Emerald",
+      "colourHex": "#0E6B50",
+      "fabric": "aso-oke",
+      "fabricNote": "Aso oke set with fila or gele, ₦95,000",
+      "vendorName": "Alásọ Textiles (demo)",
+      "vendorWhatsapp": null
+    },
+    {
+      "name": "Friends of the couple",
+      "colourName": "Marigold",
+      "colourHex": "#D99A1C",
+      "fabric": "ankara",
+      "fabricNote": "6 yards of ankara, ₦30,000",
+      "vendorName": "Òwú Fabrics (demo)",
+      "vendorWhatsapp": null
+    },
+    {
+      "name": "Colleagues and church",
+      "colourName": "Indigo",
+      "colourHex": "#27407A",
+      "fabric": "adire",
+      "fabricNote": "5 yards of hand-dyed adire, ₦40,000",
+      "vendorName": "Òwú Fabrics (demo)",
+      "vendorWhatsapp": null
+    }
+  ],
+  "gifts": {
+    "message": "Your presence is the gift. If you would still like to bless us, here is where to send it.",
+    "bankName": "Demo Bank",
+    "accountName": "Bisola and Tunde (demo)",
+    "accountNumber": "0000000000"
+  },
+  "playlist": [
+    {
+      "title": "Igbeyawo",
+      "artist": "Oritse Femi",
+      "youtubeId": "wpDoIEgrVms"
+    },
+    {
+      "title": "Iyawo Mi",
+      "artist": "Timi Dakolo",
+      "youtubeId": "DzjSFoTYFG8"
+    },
+    {
+      "title": "Ada Ada",
+      "artist": "Flavour",
+      "youtubeId": "2lUFM8yTtUc"
+    },
+    {
+      "title": "Golibe",
+      "artist": "Flavour",
+      "youtubeId": "8mXZTTftMeQ"
+    },
+    {
+      "title": "African Queen",
+      "artist": "2Baba",
+      "youtubeId": "_A0fWBHu9pM"
+    },
+    {
+      "title": "Assurance",
+      "artist": "Davido",
+      "youtubeId": "ucVJrja8r6Q"
+    },
+    {
+      "title": "Orente",
+      "artist": "Adekunle Gold",
+      "youtubeId": "ynCkE3kYI10"
+    },
+    {
+      "title": "Eto Igbeyawo Medley",
+      "artist": "Ebenezer Obey",
+      "youtubeId": "bxqjTzvVRj0"
+    }
   ]
 }

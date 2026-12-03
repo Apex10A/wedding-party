@@ -15,3 +15,18 @@ export function rsvpMessage(coupleNames: string): string {
     "Number of guests: ",
   ].join("\n");
 }
+
+export function asoEbiMessage(
+  coupleNames: string,
+  group: { name: string; colourName: string; fabricNote: string },
+): string {
+  return [
+    `Hello! I would like to order aso-ebi for the wedding of ${coupleNames}.`,
+    "",
+    `Group: ${group.name}`,
+    `Colour: ${group.colourName}`,
+    `Fabric: ${group.fabricNote}`,
+    "My name: ",
+    "How many sets: ",
+  ].join("\n");
+}
