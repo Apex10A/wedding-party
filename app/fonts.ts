@@ -19,6 +19,7 @@ export const displayFont = Anton({
 
 /** Greetings and the big ampersand. Only the italic is loaded. */
 export const accentFont = Crimson_Pro({
+  weight: "400",
   style: "italic",
   subsets: ["latin"],
   variable: "--font-crimson",

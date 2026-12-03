@@ -111,6 +111,14 @@
 
 /* Custom CSS must use --theme-*: `@theme inline` never outputs the --color-* names. */
 
+/* The browser skips a section's layout until it is near the screen, which frees slow
+   phones for the first taps. Don't use it around anything `fixed`, such as the notes
+   in the spray card: it would be trapped inside the section. */
+@utility lazy-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 /* Old party-flyer rays. Set --ray, and --ray-gap if the other colour is not yellow. */
 @utility sunburst {
   background: repeating-conic-gradient(

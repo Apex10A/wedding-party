@@ -26,7 +26,7 @@ export function VinylSticker({ playlistUrl }: { playlistUrl: string }) {
       <button
         ref={buttonRef}
         type="button"
-        aria-label={isPlaying ? "Pause our playlist" : "Play our playlist"}
+        aria-label={isPlaying ? "Pause our playlist" : "Press play, our playlist"}
         onClick={() => (isOpen ? controllerRef.current?.togglePlay() : setIsOpen(true))}
         className="relative size-28 shrink-0 -rotate-6 cursor-pointer touch-manipulation rounded-full bg-ink transition-transform hover:scale-105 active:scale-95"
       >

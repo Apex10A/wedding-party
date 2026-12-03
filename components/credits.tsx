@@ -5,7 +5,7 @@ import { SectionTag } from "./section-tag";
 
 export function Credits({ film, features }: { film: Film; features: SiteFeatures }) {
   return (
-    <section aria-labelledby="credits-title" className="bg-ink text-cream">
+    <section aria-labelledby="credits-title" className="lazy-section bg-ink text-cream">
       <div className="mx-auto flex max-w-2xl flex-col items-center gap-6 px-gutter py-section text-center">
         <SectionTag feature="titleCard" features={features} />
         <CreditsRoll>
