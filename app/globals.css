@@ -62,12 +62,16 @@
     }
   }
 
-  /* Credits climb from below their own box and stop in place. */
-  --animate-credits: credits 11s cubic-bezier(0.3, 0.3, 0.6, 1) both;
+  /* Credits rise from below their window until the last one rests in the middle. Linear,
+     like a real film. --window is the window's height, set in credits-roll.tsx. */
+  --animate-credits: credits 24s linear both;
 
   @keyframes credits {
     from {
-      transform: translateY(100%);
+      transform: translateY(var(--window));
+    }
+    to {
+      transform: translateY(calc(var(--window) - 100%));
     }
   }
 
@@ -76,14 +80,6 @@
   @keyframes spin {
     to {
       rotate: 360deg;
-    }
-  }
-
-  --animate-marquee: marquee 90s linear infinite;
-
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
     }
   }
 

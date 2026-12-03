@@ -31,7 +31,7 @@ function CastCard({ member, index }: { member: CastMember; index: number }) {
       <div className="p-3 sm:p-4">
         <h3 className="font-display text-2xl leading-snug text-yellow uppercase">{name}</h3>
         <p className="font-accent text-lg leading-tight italic">as {role}</p>
-        <p className="mt-2 text-sm">{line}</p>
+        {line && <p className="mt-2 text-sm">{line}</p>}
       </div>
     </article>
   );
@@ -46,7 +46,6 @@ export function CastSection({ film, features }: { film: Film; features: SiteFeat
       features={features}
       colours="bg-cream text-ink"
     >
-      <p className="lg:hidden">Swipe to meet everyone.</p>
       {/* Phones get a swipe row: plain scrolling with snap points, so it needs no
           JavaScript. The side padding lets the first and last card reach the middle.
           tabIndex: keyboard users scroll it with the arrow keys. */}

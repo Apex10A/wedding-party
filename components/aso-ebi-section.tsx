@@ -11,7 +11,6 @@ export function AsoEbiSection({ site }: { site: Site }) {
       features={site.features}
       colours="bg-ink text-cream [&_h2]:text-yellow"
     >
-      <p>Each group has its own aso-ebi. Order early, on WhatsApp, straight from the vendor.</p>
       <ul className="grid w-full gap-4 lg:grid-cols-3">
         {site.asoEbiGroups.map((group) => (
           <li key={group.name}>
@@ -19,7 +18,6 @@ export function AsoEbiSection({ site }: { site: Site }) {
           </li>
         ))}
       </ul>
-      {site.isDemo && <p>Demo: the vendors and prices are invented.</p>}
     </PosterSection>
   );
 }

@@ -76,7 +76,7 @@ export function SpotifyDock({ playlistUrl, controllerRef, onPlayingChange, onClo
       </button>
       {/* The message goes as soon as Spotify is ready, so it never sits on the player. */}
       <p role="status" className="px-3 text-center empty:hidden">
-        {status === "loading" && "Loading Spotify. This can take a few seconds."}
+        {status === "loading" && "Loading Spotify…"}
         {status === "failed" && (
           <>
             Spotify didn’t load.{" "}

@@ -12,7 +12,6 @@ export function DjCard({ site }: { site: Site }) {
       features={site.features}
       colours="bg-ink text-cream"
     >
-      <p>What song will get you on the dance floor? Tell the DJ.</p>
       <SongRequestDemo />
     </PosterCard>
   );

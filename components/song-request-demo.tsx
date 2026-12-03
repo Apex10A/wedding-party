@@ -43,8 +43,8 @@ export function SongRequestDemo() {
       </div>
       <p role="status" className="mt-3 wrap-break-word">
         {song
-          ? `“${song}” would go to the couple and the DJ. This is a demo, so it was not sent.`
-          : "Demo: requests are not sent yet."}
+          ? `“${song}” was not sent. This is a demo.`
+          : "Demo. Nothing is sent yet."}
       </p>
     </form>
   );

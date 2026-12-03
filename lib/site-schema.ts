@@ -36,24 +36,6 @@ export const eventSchema = z.strictObject({
 // International format, digits only (2348012345678). Null: guest picks a contact.
 const whatsappNumber = z.string().regex(/^[1-9]\d{9,14}$/).nullable();
 
-export const asoEbiGroupSchema = z.strictObject({
-  name: z.string().min(1),
-  colourName: z.string().min(1),
-  /** The two colours of the striped swatch. */
-  stripes: z.tuple([hexColour, hexColour]),
-  fabricNote: z.string().min(1),
-  vendorName: z.string().min(1),
-  vendorWhatsapp: whatsappNumber,
-});
-
-export const giftsSchema = z.strictObject({
-  message: z.string().min(1),
-  bankName: z.string().min(1),
-  accountName: z.string().min(1),
-  // Nigerian (NUBAN) account numbers are always 10 digits.
-  accountNumber: z.string().regex(/^\d{10}$/),
-});
-
 const photoSchema = z.strictObject({
   src: z.string().startsWith("/photos/"),
   alt: z.string().min(1),
@@ -62,19 +44,36 @@ const photoSchema = z.strictObject({
   caption: z.string().optional(),
 });
 
+export const asoEbiGroupSchema = z.strictObject({
+  name: z.string().min(1),
+  colourName: z.string().min(1),
+  /** The two colours of the striped swatch. */
+  stripes: z.tuple([hexColour, hexColour]),
+  fabricNote: z.string().min(1),
+  /** The outfit, from the neck down. Portrait, 4:5. Without one, the card shows only stripes. */
+  photo: photoSchema.optional(),
+  vendorName: z.string().min(1),
+  vendorWhatsapp: whatsappNumber,
+});
+
+export const giftsSchema = z.strictObject({
+  bankName: z.string().min(1),
+  accountName: z.string().min(1),
+  // Nigerian (NUBAN) account numbers are always 10 digits.
+  accountNumber: z.string().regex(/^\d{10}$/),
+});
+
 const castMemberSchema = z.strictObject({
   name: z.string().min(1),
   role: z.string().min(1),
-  line: z.string().min(1),
+  line: z.string().optional(),
   /** Without a photo, the card shows the person's initial. */
   photo: photoSchema.optional(),
 });
 
 /** Words for the Nollywood-style title card, cast and credits. */
 const filmSchema = z.strictObject({
-  presenters: z.string().min(1),
   title: z.string().min(1),
-  billing: z.string().min(1),
   rating: z.strictObject({ big: z.string().min(1).max(3), small: z.string().min(1) }),
   cast: z.array(castMemberSchema).min(1),
   credits: z.array(z.strictObject({ job: z.string().min(1), name: z.string().min(1) })).min(1),
@@ -95,11 +94,8 @@ export const siteSchema = z.object({
   isDemo: z.boolean().default(false),
   // The poster hero puts each name on its own line, so it needs exactly two.
   coupleNames: z.string().regex(/^[^&]+ & [^&]+$/, "Use the form: Name & Name"),
-  hostLine: z.string().min(1),
-  greeting: localText,
-  tagline: z.string().min(1),
-  /** Words in the scrolling strip at the top. */
-  marquee: z.array(z.string().min(1)).min(1),
+  /** For parents who want their names on the invitation. Shown under the hero photo. */
+  hostLine: z.string().optional(),
   /** Null: the demo shows a "Your photo here" frame, a client site shows no frame. */
   heroPhoto: photoSchema.nullable(),
   rsvpWhatsapp: whatsappNumber,

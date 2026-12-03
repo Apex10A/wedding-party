@@ -58,7 +58,7 @@ test("unsafe map links and local-format phone numbers are rejected", () => {
 
 test("aso-ebi order names the group, colour and fabric", () => {
   const message = asoEbiMessage("Bisola & Tunde", demoSite.asoEbiGroups[0]);
-  assert.match(message, /Group: Bride’s family\nColour: Tomato & gold\nFabric: 5 yards of lace/);
+  assert.match(message, /Group: Bride’s family\nColour: Red & gold\nFabric: Lace and gele/);
 });
 
 test("a Starter site needs no aso-ebi, gifts, playlist, film or oriki", () => {

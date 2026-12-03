@@ -22,7 +22,7 @@ Contrast rules (all text must pass 4.5:1):
 
 ## Type
 - Display: Anton, uppercase, tight leading (.93 to 1.05). Text with Yoruba/Igbo marks needs 1.45 (`leading-marks`), or the marks hit the next line. Names about 118px on a 390px phone, section titles 44px, ticket titles 36px.
-- Accent: Crimson Pro italic for greetings and the big ampersand.
+- Accent: Crimson Pro italic for the big ampersand, captions and Yoruba or Igbo lines.
 - Body: Plus Jakarta Sans 15px/1.55. Labels 11 to 13px, uppercase, tracking .1em to .16em.
 - Yoruba/Igbo diacritics must render. Test string: Ọlájídé Ṣadé ẹ̀ṣọ́ ọ̀rẹ́ Chineke gozie unu ụ ọ ṅ.
   All three fonts pass. The mockup uses Instrument Serif and DM Sans, but both lack ọ, ṣ, ṅ and the toned ẹ/ọ, so they were replaced.
@@ -32,22 +32,29 @@ Contrast rules (all text must pass 4.5:1):
 - Touch targets at least 44px (buttons 48 to 58px).
 
 ## Components (build each as a small reusable component)
-1. Marquee strip: ink bar, yellow Anton text "OWAMBE * AMALA * JOLLOF * SPRAY * DANCE". Slow CSS scroll. Disable under prefers-reduced-motion.
+1. (Removed: the scrolling marquee strip. The page opens straight on the hero.)
 2. Sticker: rotated label (-4deg or +10deg), flat colour, Anton text. Used for "WE'RE GETTING MARRIED!" and the round "71 DAYS TO GO".
 3. Ticket (event card): 2px ink border, coloured body, dashed perforation line, two half-circle notches at the perforation in the page background colour.
    Top: "DAY ONE" label, event title, venue. Bottom stub: date/time and "Open map". Colours: cream, green, tomato in order.
-4. Colour card (aso-ebi): cream card, 40px striped swatch strip on top (two colours, 20px stripes), group label, colour name in Anton, "Order" link to WhatsApp.
-5. Spray card: green card, yellow Anton title, a wad of notes to flick upwards, and an "OR TAP TO SPRAY" button for anyone who can't swipe. Invented notes (green rectangles with a gold border and the couple's initials) fly and fall. Respect reduced motion.
+4. Colour card (aso-ebi): cream card with a 4:5 photo of the outfit from the neck down (the cloth is the focus, not the person), a striped strip in its two colours, group label, colour name in Anton, fabric and price, "Order" button to WhatsApp. Photo beside the text on phones, above it on wide screens.
+5. Spray card: green card, yellow Anton title, a wad of notes to flick upwards, and an "TAP TO SPRAY" button for anyone who can't swipe. Invented notes (green rectangles with a gold border and the couple's initials) fly and fall. Respect reduced motion.
 6. Music, in two parts:
    - Vinyl sticker in the hero: a play button that opens Spotify's compact player, docked at the bottom of the screen with a close button. The record spins only while music plays. Never autoplay, never hide or cover the player, and leave room below the page for it.
    - DJ request card further down: ink card with the song request form, saving to Supabase.
 7. RSVP button: ink background, yellow Anton text, full width, WhatsApp bubble icon.
-8. Tier tag: small outlined pill ("Starter", "Standard", "Premium") on demo sections only. Hidden on real client sites.
+8. Tier tag: small outlined pill ("Starter", "Standard", "Premium"). Off for now. Set `showTierTags` to true in the site's JSON to show a client what each package includes.
 9. Personal guest link card: dashed ink border on cream, "WELCOME, AUNTY BISI." in Anton.
-10. Credits (Premium): ink band, Nollywood-style credits that roll once when reached, then "AFTER-PARTY? OBVIOUSLY."
+10. Credits (Premium): ink band, big Nollywood-style credits that roll for about 25 seconds through a window 80% of the screen tall, starting once it fills most of the screen, then "AFTER-PARTY? OBVIOUSLY."
 11. Title card (Premium): film poster directly above "Meet the cast", introduced by "If our wedding were a Nollywood film". Dark rays, title in yellow Anton with a tomato hard shadow, "Rated O" sticker.
 12. Cast card (Premium): photo or initial on rays, then an ink panel with the name, "as The Bride" and a joke. A swipe row on phones, a grid on wide screens.
 13. Oriki (Premium): green band, family name in yellow Anton, Yoruba lines in the accent font with the English below.
+
+## Words
+Few words. Too much text overwhelms guests and makes the page look AI-written.
+- Never add a sentence that explains the heading, button or picture next to it.
+- Keep only what a guest needs: who, when, where, what to wear, how to reply, where to send a gift.
+- At most one joke per section.
+- Demo notes only where someone could be misled: the bank account, the song request form and the footer.
 
 ## Motion
 - Mobile first: react to thumbs and scrolling, not to a cursor. CSS first, no animation library.

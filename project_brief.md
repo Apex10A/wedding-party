@@ -60,7 +60,7 @@ Everything is controlled by per-client feature flags stored in Supabase (`sites.
 | QR check-in + guest list export (CSV) | | | yes |
 | Livestream embed, language toggle (English / Yoruba) | | | yes |
 
-In the demo, show every section with a small tier tag ("Starter" / "Standard" / "Premium") so a client can see what each package includes.
+Tier tags ("Starter" / "Standard" / "Premium") can label each section so a client can see what each package includes. They are off by default, because they clutter the page. Switch: `features.showTierTags`.
 
 ## Data model (Supabase)
 
@@ -94,7 +94,7 @@ Do these in order and commit after each.
 
 ## Definition of done for the demo (steps 1–4 + 7 minimum)
 
-- Looks great on a phone, loads fast on a slow connection, tier tags visible.
+- Looks great on a phone, loads fast on a slow connection.
 - No console errors, builds cleanly, deployed on Vercel with a working share preview.
 - A clean 30-second screen video can be recorded from it.
 

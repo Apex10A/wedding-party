@@ -134,14 +134,12 @@ export function SprayButton({ coupleNames }: { coupleNames: string }) {
         onClick={() => add(NOTES_PER_TAP, fallingNote)}
         className="min-h-13 cursor-pointer touch-manipulation self-center bg-yellow px-7 font-display text-xl tracking-wider text-ink uppercase transition-[background-color,scale] hover:bg-cream active:scale-95"
       >
-        Or tap to spray
+        Tap to spray
       </button>
-      <p role="status" className="w-full text-center">
-        {total === 0 ? (
-          "It’s just for fun and costs nothing."
-        ) : (
+      <p role="status" className="w-full text-center empty:-mt-4">
+        {total > 0 && (
           <>
-            <span lang="yo">Ẹ ṣé!</span> You have sprayed {total} pretend notes.
+            <span lang="yo">Ẹ ṣé!</span> {total} pretend notes sprayed.
           </>
         )}
       </p>

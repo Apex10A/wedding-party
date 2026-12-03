@@ -11,7 +11,6 @@ export function RsvpSection({ site }: { site: Site }) {
       features={site.features}
       colours="bg-yellow text-ink [&_h2]:text-6xl [&_h2]:leading-none"
     >
-      <p>Tell us on WhatsApp, and say how many are coming with you.</p>
       <a
         href={whatsappLink(site.rsvpWhatsapp, rsvpMessage(site.coupleNames))}
         target="_blank"
@@ -28,9 +27,6 @@ export function RsvpSection({ site }: { site: Site }) {
         </svg>
         RSVP on WhatsApp
       </a>
-      {site.rsvpWhatsapp === null && (
-        <p>Demo: no number is set, so WhatsApp asks you to pick a contact.</p>
-      )}
     </PosterSection>
   );
 }

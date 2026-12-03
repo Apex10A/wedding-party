@@ -10,7 +10,6 @@ export function OrikiSection({ site }: { site: Site }) {
       features={site.features}
       colours="bg-green text-cream [&_h2]:text-yellow"
     >
-      <p>Every family walks in with its own praise.</p>
       <div className="grid w-full gap-10 md:grid-cols-2">
         {site.oriki.map((oriki) => (
           <article key={oriki.family} className="border-t-2 border-dashed border-cream pt-5">
@@ -29,9 +28,6 @@ export function OrikiSection({ site }: { site: Site }) {
           </article>
         ))}
       </div>
-      {site.isDemo && (
-        <p>Demo: sample lines for invented families. Yours would come from your own elders.</p>
-      )}
     </PosterSection>
   );
 }

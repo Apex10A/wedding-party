@@ -5,7 +5,6 @@ import { DjCard } from "@/components/dj-card";
 import { EventsSection } from "@/components/events-section";
 import { GallerySection } from "@/components/gallery-section";
 import { Hero } from "@/components/hero";
-import { Marquee } from "@/components/marquee";
 import { OrikiSection } from "@/components/oriki-section";
 import { RsvpSection } from "@/components/rsvp-section";
 import { SprayCard } from "@/components/spray-card";
@@ -22,7 +21,6 @@ export default async function Invitation() {
 
   return (
     <>
-      <Marquee words={site.marquee} />
       {isFeatureEnabled(site.features, "hero") && <Hero site={site} />}
       <main>
         {isFeatureEnabled(site.features, "oriki") && site.oriki.length > 0 && (
@@ -55,10 +53,7 @@ export default async function Invitation() {
       {(site.isDemo || site.photoCredits) && (
         <footer className="bg-ink px-gutter py-8 text-center text-cream">
           {site.isDemo && (
-            <p>
-              Demo invitation. The couple, families, cast and venues are fictional, and the
-              pictures are stock photos.
-            </p>
+            <p>Demo. The couple, families and venues are invented.</p>
           )}
           {site.photoCredits && <p className="mt-2 text-sm">{site.photoCredits}</p>}
         </footer>
