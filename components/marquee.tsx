@@ -6,7 +6,7 @@ export function Marquee({ words }: { words: string[] }) {
 
   return (
     <div aria-hidden="true" className="overflow-hidden bg-ink py-2 text-yellow">
-      <div className="flex w-max font-display tracking-[0.16em] whitespace-pre uppercase hover:[animation-play-state:paused] motion-safe:animate-marquee">
+      <div className="flex w-max font-display tracking-[0.16em] whitespace-pre uppercase motion-safe:animate-marquee motion-safe:hover:[animation-play-state:paused]">
         <span>{half}</span>
         <span>{half}</span>
       </div>

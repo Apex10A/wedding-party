@@ -3,8 +3,8 @@ import { test } from "node:test";
 import demoSite from "../data/sites/bisola-tunde.json" with { type: "json" };
 import { countdown, formatDateLine, formatDay, formatTime, lagosDay } from "./dates.ts";
 import { siteSchema } from "./site-schema.ts";
+import { playlistUri } from "./spotify.ts";
 import { asoEbiMessage, rsvpMessage, whatsappLink } from "./whatsapp.ts";
-import { playerUrl } from "./youtube.ts";
 
 test("WhatsApp link carries the whole message, including & and line breaks", () => {
   const message = rsvpMessage("Bisola & Tunde");
@@ -61,20 +61,24 @@ test("aso-ebi order names the group, colour and fabric", () => {
 });
 
 test("a Starter site needs no aso-ebi, gifts or playlist", () => {
-  const { asoEbiGroups, gifts, playlist, ...starter } = demoSite;
-  assert.ok(asoEbiGroups && gifts && playlist);
+  const { asoEbiGroups, gifts, playlistUrl, ...starter } = demoSite;
+  assert.ok(asoEbiGroups && gifts && playlistUrl);
   assert.equal(siteSchema.safeParse(starter).success, true);
 });
 
-test("a mistyped account number or YouTube ID is rejected", () => {
+test("a mistyped account number is rejected", () => {
   const gifts = { ...demoSite.gifts, accountNumber: "012345678" };
   assert.equal(siteSchema.safeParse({ ...demoSite, gifts }).success, false);
-  const playlist = [{ ...demoSite.playlist[0], youtubeId: "https://youtu.be/x" }];
-  assert.equal(siteSchema.safeParse({ ...demoSite, playlist }).success, false);
 });
 
-test("the playlist queue starts with the tapped song, then loops through the rest", () => {
-  const url = new URL(playerUrl(["a", "b", "c"], 1));
-  assert.equal(url.pathname, "/embed/b");
-  assert.equal(url.searchParams.get("playlist"), "b,c,a");
+test("a Spotify share link becomes a playlist URI, and other links are rejected", () => {
+  const id = "5E4CfEqtlo8E73fN3x1wIm";
+  const link = `https://open.spotify.com/playlist/${id}`;
+  assert.equal(playlistUri(link), `spotify:playlist:${id}`);
+  assert.equal(playlistUri(`${link}?si=abc123`), `spotify:playlist:${id}`);
+
+  const valid = (playlistUrl: string) => siteSchema.safeParse({ ...demoSite, playlistUrl }).success;
+  assert.equal(valid(`${link}?si=abc123`), true);
+  assert.equal(valid(`https://open.spotify.com/track/${id}`), false);
+  assert.equal(valid(`https://open.spotify.com.evil.com/playlist/${id}`), false);
 });

@@ -58,10 +58,10 @@ export function SprayButton({ coupleNames }: { coupleNames: string }) {
           </>
         )}
       </p>
-      {/* Rains over the whole screen. With reduced motion there is only the thank-you above. */}
+      {/* Rains over the whole screen, but behind the music player (z-40). With reduced motion there is only the thank-you above. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-50 overflow-hidden motion-reduce:hidden"
+        className="pointer-events-none fixed inset-0 z-30 overflow-hidden motion-reduce:hidden"
       >
         {notes.map((note) => (
           <span

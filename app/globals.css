@@ -36,6 +36,14 @@
 
   --shadow-poster: 8px 8px 0 var(--theme-ink); /* hard shadow, no blur */
 
+  --animate-vinyl: spin 4s linear infinite;
+
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
   --animate-marquee: marquee 90s linear infinite;
 
   @keyframes marquee {
@@ -63,6 +71,16 @@
 @layer base {
   body {
     @apply bg-yellow font-body text-body text-ink;
+  }
+
+  /* Room for the music player, so it never covers the end of the page, or a button
+     reached by keyboard or by the hero's RSVP links. */
+  html:has(#music-dock) {
+    scroll-padding-bottom: 9.5rem;
+
+    body {
+      padding-bottom: calc(9rem + env(safe-area-inset-bottom));
+    }
   }
 
   /* currentColor stays visible on both dark and light sections. */

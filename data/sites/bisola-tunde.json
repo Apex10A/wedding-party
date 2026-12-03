@@ -117,46 +117,5 @@
     "accountName": "Bisola and Tunde (demo)",
     "accountNumber": "0000000000"
   },
-  "playlist": [
-    {
-      "title": "Igbeyawo",
-      "artist": "Oritse Femi",
-      "youtubeId": "wpDoIEgrVms"
-    },
-    {
-      "title": "Iyawo Mi",
-      "artist": "Timi Dakolo",
-      "youtubeId": "DzjSFoTYFG8"
-    },
-    {
-      "title": "Ada Ada",
-      "artist": "Flavour",
-      "youtubeId": "2lUFM8yTtUc"
-    },
-    {
-      "title": "Golibe",
-      "artist": "Flavour",
-      "youtubeId": "8mXZTTftMeQ"
-    },
-    {
-      "title": "African Queen",
-      "artist": "2Baba",
-      "youtubeId": "_A0fWBHu9pM"
-    },
-    {
-      "title": "Assurance",
-      "artist": "Davido",
-      "youtubeId": "ucVJrja8r6Q"
-    },
-    {
-      "title": "Orente",
-      "artist": "Adekunle Gold",
-      "youtubeId": "ynCkE3kYI10"
-    },
-    {
-      "title": "Eto Igbeyawo Medley",
-      "artist": "Ebenezer Obey",
-      "youtubeId": "bxqjTzvVRj0"
-    }
-  ]
+  "playlistUrl": "https://open.spotify.com/playlist/5E4CfEqtlo8E73fN3x1wIm"
 }

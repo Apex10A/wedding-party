@@ -5,6 +5,7 @@ import { CountdownSticker } from "./countdown-sticker";
 import { PhotoFrame } from "./photo-frame";
 import { SectionTag } from "./section-tag";
 import { Sticker } from "./sticker";
+import { VinylSticker } from "./vinyl-sticker";
 
 /**
  * The names fill the poster, so longer names get smaller type. Anton capitals are
@@ -65,8 +66,20 @@ export function Hero({ site }: { site: Site }) {
           <p className="mt-5 font-display text-[min(2.5rem,10.2vw)] leading-none uppercase">
             {formatDateLine(dates)}
           </p>
-          <p className="mt-2 font-bold tracking-[0.12em] uppercase">{cities.join(" → ")}</p>
-          <p className="mt-4 max-w-80 font-accent text-2xl leading-tight italic">{site.tagline}</p>
+          <div className="mt-2 flex w-full max-w-xl items-center justify-between gap-4">
+            <div>
+              <p className="font-bold tracking-[0.12em] uppercase">{cities.join(" → ")}</p>
+              <p className="mt-3 max-w-80 font-accent text-2xl leading-tight text-balance italic">
+                {site.tagline}
+              </p>
+            </div>
+            {isFeatureEnabled(site.features, "music") && site.playlistUrl && (
+              <div className="flex flex-col items-center gap-2">
+                <VinylSticker playlistUrl={site.playlistUrl} />
+                <SectionTag feature="music" features={site.features} />
+              </div>
+            )}
+          </div>
           <div className="mt-6 flex items-center gap-4">
             {showRsvp && (
               <a

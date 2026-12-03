@@ -11,7 +11,7 @@ export function SongRequestDemo() {
 
   return (
     <form
-      className="mt-2 w-full border-t-2 border-dashed border-cream pt-5"
+      className="w-full"
       onSubmit={(event) => {
         event.preventDefault();
         setSong(String(new FormData(event.currentTarget).get("song")).trim());

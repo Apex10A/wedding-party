@@ -12,7 +12,8 @@ import { getSite } from "@/lib/site";
 export default async function Invitation() {
   const site = await getSite();
   const gifts = isFeatureEnabled(site.features, "gifts") ? site.gifts : undefined;
-  const showMusic = isFeatureEnabled(site.features, "music") && site.playlist.length > 0;
+  // Client sites get the request form once it can really save (step 5).
+  const showDjCard = isFeatureEnabled(site.features, "music") && site.isDemo;
 
   return (
     <>
@@ -24,11 +25,11 @@ export default async function Invitation() {
           <AsoEbiSection site={site} />
         )}
         {isFeatureEnabled(site.features, "whatsappRsvp") && <RsvpSection site={site} />}
-        {(gifts || showMusic) && (
+        {(gifts || showDjCard) && (
           <div className="bg-yellow">
             <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-6 px-gutter pb-section lg:grid-cols-2">
               {gifts && <SprayCard site={site} gifts={gifts} />}
-              {showMusic && <DjCard site={site} />}
+              {showDjCard && <DjCard site={site} />}
             </div>
           </div>
         )}
