@@ -6,7 +6,7 @@ import { Stage } from "./stage";
 
 export function Hero({ site, mainEvent }: { site: Site; mainEvent: WeddingEvent }) {
   return (
-    <header className="bg-primary text-center text-paper">
+    <header className="bg-ink text-center text-cream">
       <Stage site={site} date={mainEvent.startsAt} />
       <div className="flex flex-col items-center gap-8 px-gutter py-section">
         <p className="max-w-md text-xl text-pretty">{site.hostLine}</p>

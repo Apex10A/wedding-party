@@ -5,7 +5,7 @@ import { useState, type CSSProperties } from "react";
 const NOTES_PER_SPRAY = 14;
 // Older notes are dropped, so endless tapping can't slow down a cheap phone.
 const MAX_NOTES = 70;
-const NOTE_COLOURS = ["bg-gold text-ink", "bg-paper text-primary", "bg-primary text-gold"];
+const NOTE_COLOURS = ["bg-yellow text-ink", "bg-cream text-ink", "bg-ink text-yellow"];
 
 type Note = { id: number; style: CSSProperties };
 
@@ -46,8 +46,8 @@ export function SprayStage({ coupleNames }: { coupleNames: string }) {
 
   return (
     <div className="flex w-full flex-col items-center gap-5">
-      <div className="@container-size relative h-80 w-full overflow-hidden border-4 border-gold bg-ink">
-        <p className="absolute inset-x-0 top-[22%] font-script text-5xl leading-tight text-gold sm:text-6xl">
+      <div className="@container-size relative h-80 w-full overflow-hidden border-4 border-yellow bg-ink">
+        <p className="absolute inset-x-0 top-[22%] font-display uppercase text-5xl leading-tight text-yellow sm:text-6xl">
           {coupleNames.replace("& ", "&\u00a0")}
         </p>
         <div aria-hidden="true">
@@ -65,7 +65,7 @@ export function SprayStage({ coupleNames }: { coupleNames: string }) {
       <button
         type="button"
         onClick={spray}
-        className="cursor-pointer touch-manipulation bg-gold px-8 py-3.5 text-lg font-bold text-ink transition-transform active:scale-95"
+        className="cursor-pointer touch-manipulation bg-yellow px-8 py-3.5 text-lg font-bold text-ink transition-transform active:scale-95"
       >
         Spray the couple
       </button>

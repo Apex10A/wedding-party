@@ -10,7 +10,7 @@ export function RsvpSection({ site }: { site: Site }) {
       feature="whatsappRsvp"
       features={site.features}
       band="gold"
-      colours="bg-primary text-paper"
+      colours="bg-ink text-cream"
     >
       <p className="max-w-md text-lg text-pretty">
         Send us your name and how many of you are coming, so there is a seat and a plate for

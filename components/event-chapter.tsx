@@ -4,9 +4,9 @@ import { AsoOkeBand } from "./aso-oke";
 
 /** Each ceremony has its own colour and cloth, so guests can tell them apart. */
 const CHAPTERS = {
-  introduction: { yoruba: "Mọ̀ mí, n mọ̀ ọ́", colours: "bg-gold text-ink", band: "emerald" },
-  traditional: { yoruba: "Ìdána", colours: "bg-accent text-paper", band: "gold" },
-  white: { yoruba: "Ìgbéyàwó", colours: "bg-paper text-primary", band: "ivory" },
+  introduction: { yoruba: "Mọ̀ mí, n mọ̀ ọ́", colours: "bg-yellow text-ink", band: "emerald" },
+  traditional: { yoruba: "Ìdána", colours: "bg-green text-cream", band: "gold" },
+  white: { yoruba: "Ìgbéyàwó", colours: "bg-cream text-ink", band: "ivory" },
 } as const;
 
 type Props = { event: WeddingEvent; showDressCode: boolean; isDemo: boolean };
@@ -18,7 +18,7 @@ export function EventChapter({ event, showDressCode, isDemo }: Props) {
     <article className={chapter.colours}>
       <AsoOkeBand variant={chapter.band} />
       <div className="mx-auto max-w-2xl px-gutter py-section">
-        <h3 className="text-4xl leading-tight font-extrabold text-balance sm:text-5xl">
+        <h3 className="text-4xl leading-tight font-display uppercase text-balance sm:text-5xl">
           {event.title}
         </h3>
         <p lang="yo" className="mt-1 text-2xl italic">

@@ -11,7 +11,7 @@ export function GiftsSection({ site, gifts }: { site: Site; gifts: Gifts }) {
       feature="gifts"
       features={site.features}
       band="ivory"
-      colours="bg-accent text-paper"
+      colours="bg-green text-cream"
     >
       <SprayStage coupleNames={site.coupleNames} />
 
@@ -21,7 +21,7 @@ export function GiftsSection({ site, gifts }: { site: Site; gifts: Gifts }) {
         <dt className="sr-only">Bank</dt>
         <dd>{gifts.bankName}</dd>
         <dt className="sr-only">Account number</dt>
-        <dd className="text-4xl font-extrabold tracking-wide select-all">{gifts.accountNumber}</dd>
+        <dd className="text-4xl font-display uppercase tracking-wide select-all">{gifts.accountNumber}</dd>
         <dt className="sr-only">Account name</dt>
         <dd>{gifts.accountName}</dd>
       </dl>

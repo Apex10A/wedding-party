@@ -5,11 +5,11 @@ import { FEATURES, TIERS } from "./features.ts";
 const hexColour = z.string().regex(/^#[0-9a-f]{6}$/i, "Use a 6-digit hex colour");
 
 export const themeSchema = z.strictObject({
-  primary: hexColour,
-  gold: hexColour,
-  paper: hexColour,
+  yellow: hexColour,
   ink: hexColour,
-  accent: hexColour,
+  green: hexColour,
+  tomato: hexColour,
+  cream: hexColour,
 });
 
 export const EVENT_KINDS = ["introduction", "traditional", "white"] as const;

@@ -1,22 +1,31 @@
-import { Charm, Vollkorn } from "next/font/google";
+import { Anton, Crimson_Pro, Plus_Jakarta_Sans } from "next/font/google";
 
 /**
- * Both fonts pass the Yoruba/Igbo test string (see /style-guide). Many popular
- * wedding fonts do not: Dancing Script, Playball, Alex Brush and Playfair
- * Display have no "ṣ" or "ṅ". Re-run the test before swapping a font.
+ * All three pass the Yoruba/Igbo test string (see /style-guide). The mockup's
+ * Instrument Serif and DM Sans do not: they have no "ọ", "ṣ" or "ṅ", so the
+ * browser swaps in another font mid-word. Re-run the test before changing a font.
  *
  * `subsets` only controls what is PRELOADED. The latin-ext and vietnamese files
  * (which hold ṣ, ṅ, ẹ, ọ and the tone marks) are still declared, and the browser
  * downloads them only on pages that use those letters.
  */
-export const scriptFont = Charm({
-  weight: "700",
+
+/** Names, titles and buttons. Anton has one weight, so never add font-bold to it. */
+export const displayFont = Anton({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-charm",
+  variable: "--font-anton",
 });
 
-// One variable font for headings and body: every weight in a single download.
-export const serifFont = Vollkorn({
+/** Greetings and the big ampersand. Only the italic is loaded. */
+export const accentFont = Crimson_Pro({
+  style: "italic",
   subsets: ["latin"],
-  variable: "--font-vollkorn",
+  variable: "--font-crimson",
+});
+
+/** Everything else. A variable font: every weight in a single download. */
+export const bodyFont = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
 });

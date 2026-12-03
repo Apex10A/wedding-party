@@ -11,11 +11,11 @@
   },
   "rsvpWhatsapp": null,
   "theme": {
-    "primary": "#5A1424",
-    "gold": "#C9A24B",
-    "paper": "#FAF3E3",
-    "ink": "#1A1210",
-    "accent": "#0E5C47"
+    "yellow": "#FFC93C",
+    "ink": "#14110F",
+    "green": "#0A5C36",
+    "tomato": "#C23A1F",
+    "cream": "#FFF6DC"
   },
   "features": {
     "tier": "premium",

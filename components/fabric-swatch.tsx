@@ -8,7 +8,7 @@ import type { AsoEbiGroup } from "@/lib/site-schema";
 const TILES: Record<AsoEbiGroup["fabric"], ReactNode> = {
   // Corded flowers on a net ground
   lace: (
-    <g className="fill-paper/80">
+    <g className="fill-cream/80">
       {[0, 60, 120, 180, 240, 300].map((angle) => (
         <ellipse key={angle} cx="24" cy="15" rx="4" ry="7" transform={`rotate(${angle} 24 24)`} />
       ))}
@@ -23,7 +23,7 @@ const TILES: Record<AsoEbiGroup["fabric"], ReactNode> = {
   // Warp stripes with openwork holes
   "aso-oke": (
     <>
-      <path className="fill-gold" d="M3 0h3v48H3zM9 0h2v48H9zM37 0h2v48h-2zM42 0h3v48h-3z" />
+      <path className="fill-yellow" d="M3 0h3v48H3zM9 0h2v48H9zM37 0h2v48h-2zM42 0h3v48h-3z" />
       <path className="fill-ink/40" d="M0 0h1v48H0zM47 0h1v48h-1z" />
       {[6, 18, 30, 42].map((y) => (
         <g key={y} className="fill-ink/70">
@@ -36,10 +36,10 @@ const TILES: Record<AsoEbiGroup["fabric"], ReactNode> = {
   // Bold wax-print discs
   ankara: (
     <>
-      <circle cx="24" cy="24" r="21" className="fill-primary" />
-      <circle cx="24" cy="24" r="16" className="fill-paper" />
-      <circle cx="24" cy="24" r="12" className="fill-accent" />
-      <circle cx="24" cy="24" r="5" className="fill-gold" />
+      <circle cx="24" cy="24" r="21" className="fill-ink" />
+      <circle cx="24" cy="24" r="16" className="fill-cream" />
+      <circle cx="24" cy="24" r="12" className="fill-green" />
+      <circle cx="24" cy="24" r="5" className="fill-yellow" />
       {[0, 48].flatMap((x) =>
         [0, 48].map((y) => <circle key={`${x}-${y}`} cx={x} cy={y} r="6" className="fill-ink" />),
       )}
@@ -47,7 +47,7 @@ const TILES: Record<AsoEbiGroup["fabric"], ReactNode> = {
   ),
   // Hand-painted squares: rings, dots, combed lines and leaves
   adire: (
-    <g className="fill-none stroke-paper/75" strokeWidth="1.5">
+    <g className="fill-none stroke-cream/75" strokeWidth="1.5">
       <path d="M0 0h48M0 24h48M0 0v48M24 0v48" />
       <circle cx="12" cy="12" r="8" />
       <circle cx="12" cy="12" r="4" />

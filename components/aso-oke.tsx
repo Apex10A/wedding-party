@@ -39,30 +39,30 @@ export function AsoOkeDefs() {
         </pattern>
 
         <pattern id="cloth-gold" {...tile}>
-          <Stripe x={0} width={STRIP} className="fill-gold" />
+          <Stripe x={0} width={STRIP} className="fill-yellow" />
           {[2, 6, 10, 44, 48, 52].map((x) => (
-            <Stripe key={x} x={x} width={2} className="fill-primary" />
+            <Stripe key={x} x={x} width={2} className="fill-ink" />
           ))}
-          <Eyelets rows={[7, 21, 35, 49, 63, 77, 91, 105]} className="fill-primary" />
+          <Eyelets rows={[7, 21, 35, 49, 63, 77, 91, 105]} className="fill-ink" />
         </pattern>
 
         <pattern id="cloth-emerald" {...tile}>
-          <Stripe x={0} width={STRIP} className="fill-accent" />
+          <Stripe x={0} width={STRIP} className="fill-green" />
           {[4, 8, 12, 42, 46, 50].map((x) => (
-            <Stripe key={x} x={x} width={2} className="fill-gold" />
+            <Stripe key={x} x={x} width={2} className="fill-yellow" />
           ))}
-          <Lozenge y={10} className="fill-paper" />
+          <Lozenge y={10} className="fill-cream" />
           <Eyelets rows={[60, 74, 88, 102]} className="fill-ink" />
         </pattern>
 
         <pattern id="cloth-ivory" {...tile}>
-          <Stripe x={0} width={STRIP} className="fill-primary" />
-          <Stripe x={4} width={6} className="fill-paper" />
-          <Stripe x={14} width={2} className="fill-gold" />
-          <Stripe x={20} width={16} className="fill-gold" />
-          <Stripe x={26} width={4} className="fill-primary" />
-          <Stripe x={40} width={2} className="fill-gold" />
-          <Stripe x={46} width={6} className="fill-paper" />
+          <Stripe x={0} width={STRIP} className="fill-ink" />
+          <Stripe x={4} width={6} className="fill-cream" />
+          <Stripe x={14} width={2} className="fill-yellow" />
+          <Stripe x={20} width={16} className="fill-yellow" />
+          <Stripe x={26} width={4} className="fill-ink" />
+          <Stripe x={40} width={2} className="fill-yellow" />
+          <Stripe x={46} width={6} className="fill-cream" />
         </pattern>
 
         {VARIANTS.map((variant) => (
@@ -75,7 +75,7 @@ export function AsoOkeDefs() {
         ))}
 
         <pattern id="fringe" width="4" height="24" patternUnits="userSpaceOnUse">
-          <rect width="2" height="24" className="fill-gold" />
+          <rect width="2" height="24" className="fill-yellow" />
         </pattern>
       </defs>
     </svg>
@@ -122,7 +122,7 @@ export function AsoOkePelmet() {
   return (
     <div aria-hidden="true" className="absolute inset-x-0 top-0 drop-shadow-lg">
       <AsoOkeBand variant="ivory" />
-      <svg width="100%" height="24" className="block bg-primary">
+      <svg width="100%" height="24" className="block bg-ink">
         <rect width="100%" height="100%" fill="url(#fringe)" />
       </svg>
     </div>

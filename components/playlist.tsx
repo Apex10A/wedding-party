@@ -13,7 +13,7 @@ export function Playlist({ songs }: { songs: Song[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <ul className="w-full divide-y-2 divide-primary/25 border-y-2 border-primary/25 text-left">
+    <ul className="w-full divide-y-2 divide-ink/25 border-y-2 border-ink/25 text-left">
       {songs.map((song) => {
         const isOpen = song.youtubeId === openId;
         return (

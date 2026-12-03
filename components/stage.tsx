@@ -32,7 +32,7 @@ export function Stage({ site, date }: { site: Site; date: string }) {
       <Flowers className="top-16 right-[5%] w-[42%] max-w-sm -scale-x-100" />
 
       <div className="relative flex flex-col items-center px-gutter pt-[18svh] sm:pt-28">
-        <h1 className="font-script text-6xl leading-[1.05] text-gold text-shadow-lg sm:text-8xl">
+        <h1 className="font-display uppercase text-6xl leading-[1.05] text-yellow text-shadow-lg sm:text-8xl">
           {/* Non-breaking space keeps "& Tunde" together when the names wrap. */}
           {site.coupleNames.replace("& ", "&\u00a0")}
         </h1>
@@ -42,7 +42,7 @@ export function Stage({ site, date }: { site: Site; date: string }) {
       </div>
 
       <div className="relative mt-3 min-h-0 w-full grow">
-        <div className="absolute inset-x-0 bottom-0 h-20 border-t-4 border-gold bg-ink" />
+        <div className="absolute inset-x-0 bottom-0 h-20 border-t-4 border-yellow bg-ink" />
         <Image
           src={site.heroArt.src}
           alt={site.heroArt.alt}
@@ -64,12 +64,12 @@ export function Stage({ site, date }: { site: Site; date: string }) {
         htmlFor="curtain"
         className="absolute inset-0 grid cursor-pointer place-items-center px-gutter transition-opacity duration-500 peer-checked:pointer-events-none peer-checked:opacity-0 motion-reduce:transition-none peer-focus-visible:[&_b]:outline-3 peer-focus-visible:[&_b]:outline-offset-4"
       >
-        <span className="flex flex-col items-center gap-5 border-4 border-double border-gold bg-primary px-8 py-10 shadow-2xl">
-          <span lang="yo" className="font-script text-5xl text-gold">
+        <span className="flex flex-col items-center gap-5 border-4 border-double border-yellow bg-ink px-8 py-10 shadow-2xl">
+          <span lang="yo" className="font-display uppercase text-5xl text-yellow">
             Ẹ kú àbọ̀
           </span>
           <span className="text-xl">You are invited to an owambe</span>
-          <b className="bg-gold px-8 py-3.5 text-lg text-ink">Tap to open</b>
+          <b className="bg-yellow px-8 py-3.5 text-lg text-ink">Tap to open</b>
         </span>
       </label>
 

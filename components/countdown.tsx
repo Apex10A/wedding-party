@@ -24,7 +24,7 @@ export function Countdown({ target }: { target: string }) {
     <dl
       role="timer"
       aria-label="Time until the wedding"
-      className="grid w-full max-w-sm grid-cols-4 divide-x divide-gold/50 tabular-nums lining-nums"
+      className="grid w-full max-w-sm grid-cols-4 divide-x divide-yellow/50 tabular-nums"
     >
       {(["days", "hours", "minutes", "seconds"] as const).map((unit) => (
         <div key={unit} className="flex flex-col-reverse">

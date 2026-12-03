@@ -1,7 +1,7 @@
 # Naija wedding invitation sites
 
 One Next.js template for Nigerian wedding invitations, sold in three packages.
-The full spec is in [project_brief.md](project_brief.md).
+The full spec is in [project_brief.md](project_brief.md), and the visual style in [DESIGN.md](DESIGN.md).
 
 ```bash
 npm install

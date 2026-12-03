@@ -1,0 +1,61 @@
+# DESIGN.md: "Owambe Poster" direction
+
+Source of truth for how the site LOOKS. It overrides any colours or fonts mentioned elsewhere.
+Visual reference (static mockup, do not copy its markup, rebuild as React + Tailwind components): reference/owambe-reference.dc.html
+
+## Feel
+A Lagos owambe flyer meets a Nollywood poster. Loud, warm, funny, confident. Huge condensed type, flat bold colour, hard ink outlines, stickers and tickets. Never pastel, never minimal-corporate, never "US wedding site".
+
+## Tokens (define once as CSS variables + Tailwind theme)
+| Token | Hex | Use |
+|---|---|---|
+| yellow | #FFC93C | page background, buttons on dark |
+| ink | #14110F | text, outlines, dark bands, primary buttons |
+| green | #0A5C36 | ticket 2, spray card, sticker |
+| tomato | #C23A1F | ticket 3, countdown sticker, accents on cream |
+| cream | #FFF6DC | cards, text on dark/green/tomato |
+
+Contrast rules (all text must pass 4.5:1):
+- ink on yellow, ink on cream, cream on ink/green/tomato, yellow on ink: OK.
+- Yellow on green is OK (5.3:1). Yellow on tomato is only 3.5:1: use cream for small text such as "DAY THREE".
+- NEVER yellow text on cream. Tomato text only on cream, or very large display text on yellow.
+
+## Type
+- Display: Anton, uppercase, tight leading (.93 to 1.05). Text with Yoruba/Igbo marks needs 1.45 (`leading-marks`), or the marks hit the next line. Names about 118px on a 390px phone, section titles 44px, ticket titles 36px.
+- Accent: Crimson Pro italic for greetings and the big ampersand.
+- Body: Plus Jakarta Sans 15px/1.55. Labels 11 to 13px, uppercase, tracking .1em to .16em.
+- Yoruba/Igbo diacritics must render. Test string: Ọlájídé Ṣadé ẹ̀ṣọ́ ọ̀rẹ́ Chineke gozie unu ụ ọ ṅ.
+  All three fonts pass. The mockup uses Instrument Serif and DM Sans, but both lack ọ, ṣ, ṅ and the toned ẹ/ọ, so they were replaced.
+
+## Layout
+- Mobile first, 390px base, 20px page padding, sections separated by colour bands: yellow, ink, yellow.
+- Touch targets at least 44px (buttons 48 to 58px).
+
+## Components (build each as a small reusable component)
+1. Marquee strip: ink bar, yellow Anton text "OWAMBE * AMALA * JOLLOF * SPRAY * DANCE". Slow CSS scroll. Disable under prefers-reduced-motion.
+2. Sticker: rotated label (-4deg or +10deg), flat colour, Anton text. Used for "WE'RE GETTING MARRIED!" and the round "71 DAYS TO GO".
+3. Ticket (event card): 2px ink border, coloured body, dashed perforation line, two half-circle notches at the perforation in the page background colour.
+   Top: "DAY ONE" label, event title, venue. Bottom stub: date/time and "Open map". Colours: cream, green, tomato in order.
+4. Colour card (aso-ebi): cream card, 40px striped swatch strip on top (two colours, 20px stripes), group label, colour name in Anton, "Order" link to WhatsApp.
+5. Spray card: green card, yellow Anton title, "TAP TO SPRAY" button. On tap, animate naira-note shapes (green rectangles with a gold border) falling. Respect reduced motion.
+6. DJ request card: ink card with a small vinyl SVG, playlist play button (opens official embed, never autoplay), song request form saving to Supabase.
+7. RSVP button: ink background, yellow Anton text, full width, WhatsApp bubble icon.
+8. Tier tag: small outlined pill ("Starter", "Standard", "Premium") on demo sections only. Hidden on real client sites.
+9. Personal guest link card: dashed ink border on cream, "WELCOME, AUNTY BISI." in Anton.
+10. Credits footer (Premium): ink band, "AFTER-PARTY? OBVIOUSLY.", Nollywood-style credits lines.
+
+## Imagery (photos)
+Photos are part of the design. They get the same poster treatment so they never look pasted on.
+
+Where photos go:
+- Hero: the couple, in every package. Ink border, slight tilt, hard ink shadow, strip of "tape".
+- Gallery: polaroid-style frames (Standard and Premium).
+- Optional: ticket stubs and aso-ebi cards.
+
+Performance:
+- WebP. Hero under about 150 KB, gallery images under about 80 KB each.
+- `next/image` with set dimensions and alt text. Only the hero loads eagerly.
+
+Storage (from step 5): the couple uploads to Supabase Storage. `site_images` records each photo's role: hero, gallery, event or aso-ebi.
+
+Demo: no photos of real people without their written consent. Use clearly marked "Your photo here" frames, or fabric, food and venue shots.

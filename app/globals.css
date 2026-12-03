@@ -1,22 +1,38 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. Colour VALUES live in the site's config (data/sites/*.json) and
- * arrive as --theme-* variables on <body>. `inline` makes utilities such as
- * bg-primary point at those variables, so they follow the current site's theme.
+ * Design tokens for the Owambe Poster look (DESIGN.md). Colour VALUES live in the
+ * site's config (data/sites/*.json) and arrive as --theme-* variables on <body>.
+ * `inline` makes utilities such as bg-yellow point at those variables, so they
+ * follow the current site's theme.
  *
- * Contrast rule: gold text only on primary or ink. Gold on paper is unreadable.
+ * Contrast: the allowed text pairings are listed on /style-guide. Never yellow on
+ * cream, and yellow on tomato is too weak for small text.
  */
 @theme inline {
   --color-*: initial; /* drop Tailwind's palette so off-theme colours can't creep in */
-  --color-primary: var(--theme-primary);
-  --color-gold: var(--theme-gold);
-  --color-paper: var(--theme-paper);
+  --color-yellow: var(--theme-yellow);
   --color-ink: var(--theme-ink);
-  --color-accent: var(--theme-accent);
+  --color-green: var(--theme-green);
+  --color-tomato: var(--theme-tomato);
+  --color-cream: var(--theme-cream);
 
-  --font-script: var(--font-charm), cursive;
-  --font-serif: var(--font-vollkorn), Georgia, serif;
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-accent: var(--font-crimson), Georgia, serif;
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
+
+  --text-names: clamp(5rem, 30vw, 13rem); /* about 118px on a 390px phone */
+  --text-names--line-height: 0.93; /* any tighter and stacked capitals touch */
+  --leading-marks: 1.45; /* Anton text with tone marks or dots below, so lines never collide */
+  --text-title: 2.75rem; /* section titles */
+  --text-title--line-height: 1.05;
+  --text-ticket: 2.25rem;
+  --text-ticket--line-height: 1.05;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.55;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.12em;
 
   --spacing-gutter: 1.25rem; /* page side padding */
   --spacing-section: clamp(3.5rem, 12vw, 7rem); /* space above and below a section */
@@ -37,7 +53,7 @@
 
 @layer base {
   body {
-    @apply bg-paper font-serif text-ink lining-nums;
+    @apply bg-yellow font-body text-body text-ink;
   }
 
   /* currentColor stays visible on both dark and light sections. */
@@ -60,7 +76,7 @@
     90deg,
     --alpha(var(--theme-ink) / 60%) 0,
     transparent 22px,
-    --alpha(var(--theme-paper) / 18%) 40px,
+    --alpha(var(--theme-cream) / 18%) 40px,
     transparent 58px,
     --alpha(var(--theme-ink) / 60%) 84px
   );
@@ -71,26 +87,26 @@
   background:
     radial-gradient(
       ellipse 62% 30% at 50% 58%,
-      --alpha(color-mix(in srgb, var(--theme-paper), var(--theme-gold) 45%) / 85%),
-      --alpha(color-mix(in srgb, var(--theme-paper), var(--theme-gold) 45%) / 45%) 45%,
+      --alpha(color-mix(in srgb, var(--theme-cream), var(--theme-yellow) 45%) / 85%),
+      --alpha(color-mix(in srgb, var(--theme-cream), var(--theme-yellow) 45%) / 45%) 45%,
       transparent
     ),
     repeating-linear-gradient(
       90deg,
       --alpha(var(--theme-ink) / 45%) 0,
       transparent 16px,
-      --alpha(var(--theme-paper) / 7%) 26px,
+      --alpha(var(--theme-cream) / 7%) 26px,
       --alpha(var(--theme-ink) / 45%) 48px
     ),
-    var(--theme-primary);
+    var(--theme-ink);
 }
 
 /* Strands of fairy lights, fading out towards the edges. */
 @utility fairy-lights {
   background: radial-gradient(
       circle,
-      var(--theme-paper) 0 1px,
-      --alpha(var(--theme-gold) / 60%) 2px,
+      var(--theme-cream) 0 1px,
+      --alpha(var(--theme-yellow) / 60%) 2px,
       transparent 5px
     )
     50% 0 / 34px 26px;

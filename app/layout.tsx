@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getSite } from "@/lib/site";
 import { themeToCssVars } from "@/lib/theme";
-import { scriptFont, serifFont } from "./fonts";
+import { accentFont, bodyFont, displayFont } from "./fonts";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,7 +16,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const site = await getSite();
 
   return (
-    <html lang="en" className={`${scriptFont.variable} ${serifFont.variable} antialiased`}>
+    <html lang="en" className={`${displayFont.variable} ${accentFont.variable} ${bodyFont.variable} antialiased`}>
       <body style={themeToCssVars(site.theme)}>{children}</body>
     </html>
   );

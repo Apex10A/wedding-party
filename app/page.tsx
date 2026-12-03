@@ -22,9 +22,9 @@ export default async function Invitation() {
       <main>
         {isFeatureEnabled(site.features, "events") && (
           <section aria-labelledby="events">
-            <div className="flex flex-col items-center gap-4 bg-ink px-gutter py-12 text-center text-paper">
+            <div className="flex flex-col items-center gap-4 bg-ink px-gutter py-12 text-center text-cream">
               <SectionTag feature="events" features={site.features} />
-              <h2 id="events" className="text-4xl font-extrabold sm:text-5xl">
+              <h2 id="events" className="text-4xl font-display uppercase sm:text-5xl">
                 Order of events
               </h2>
             </div>
@@ -50,7 +50,7 @@ export default async function Invitation() {
         )}
       </main>
       {site.isDemo && (
-        <footer className="bg-ink px-gutter py-8 text-center text-paper">
+        <footer className="bg-ink px-gutter py-8 text-center text-cream">
           <p>Demo invitation. The couple, families and venues are fictional, and the
             illustration is a placeholder.</p>
         </footer>

@@ -29,22 +29,11 @@ A reusable template for Nigerian wedding invitation websites that feel like home
 - **Music.** Never host copyrighted audio files. Official embeds only (Spotify / YouTube / Apple Music), tap-to-play, never autoplay. Check each platform's terms before restyling its player.
 - **Cultural accuracy.** Use Aso oke, Adire, Ankara, Uli and Nsibidi inspired patterns. Do **not** use Adinkra or Kente (they are Ghanaian).
 
-## Design direction (demo theme: Yoruba "Aso Oke")
+## Design direction
 
-| Token | Value |
-| --- | --- |
-| Deep burgundy | `#5A1424` |
-| Gold | `#C9A24B` |
-| Warm ivory | `#FAF3E3` |
-| Near-black | `#1A1210` |
-| Emerald accent | `#0E5C47` |
+Visual style: see [DESIGN.md](DESIGN.md) (Owambe Poster). It overrides any colours or fonts mentioned elsewhere.
 
-The palette stays as above unless the owner changes it.
-
-- Bold and rich, never pastel or minimal. Gold script for names on dark backgrounds.
-- Geometric Aso oke / Ankara-style borders and dividers as SVG patterns.
-- All colours, fonts and spacing are design tokens (CSS variables / Tailwind theme), so a new client theme is one config change.
-- The page reads like a programme booklet: welcome → families → order of events → aso-ebi → RSVP → gifts → music → thanks.
+All colours, fonts and spacing are design tokens (CSS variables / Tailwind theme), so a new client theme is one config change.
 
 ## Demo couple
 
@@ -57,11 +46,12 @@ Everything is controlled by per-client feature flags stored in Supabase (`sites.
 | Feature | Starter | Standard | Premium |
 | --- | :-: | :-: | :-: |
 | Hero: names, date, countdown | yes | yes | yes |
+| Hero photo | yes | yes | yes |
 | Event chapters (introduction / traditional / white wedding) with map links | yes | yes | yes |
 | Dress code + WhatsApp RSVP button | yes | yes | yes |
 | Aso-ebi cards by group (swatch, colour name, vendor, WhatsApp order button) | | yes | yes |
 | Gifts page + "spray" animation + account details | | yes | yes |
-| Gallery | | yes | yes |
+| Photo gallery | | yes | yes |
 | Music: playlist embed + song-request form for the DJ | | yes | yes |
 | RSVP dashboard for the couple | | yes | yes |
 | Nollywood-style title card + "Meet the cast" + rolling credits | | | yes |
@@ -82,6 +72,7 @@ In the demo, show every section with a small tier tag ("Starter" / "Standard" / 
 - `guests(id, site_id, name, token, group_id, rsvp_status, party_size, created_at)`: `token` is unguessable and used for personal links
 - `rsvps(id, site_id, guest_id nullable, name, attending, party_size, message, created_at)`
 - `song_requests(id, site_id, guest_name, song, artist, created_at)`
+- `site_images`: each uploaded photo and its role (hero, gallery, event, aso-ebi). Columns to be proposed in step 5
 
 **RLS**
 

@@ -1,17 +1,9 @@
 import { TIER_LABELS, type Tier } from "@/lib/features";
 
-const TIER_STYLES: Record<Tier, string> = {
-  starter: "bg-paper text-ink",
-  standard: "bg-accent text-paper",
-  premium: "bg-gold text-ink",
-};
-
-/** Demo label showing which package includes a section. */
+/** Demo label showing which package includes a section. Takes the section's text colour. */
 export function TierTag({ tier }: { tier: Tier }) {
   return (
-    <span
-      className={`inline-block border border-current px-2.5 py-0.5 text-sm font-semibold ${TIER_STYLES[tier]}`}
-    >
+    <span className="inline-block rounded-full border-2 border-current px-2.5 py-0.5 text-label font-bold uppercase">
       {TIER_LABELS[tier]}
     </span>
   );

@@ -38,6 +38,6 @@ test("a misspelt feature, unknown tier or unsafe colour is rejected", () => {
   assert.equal(withFeatures({ tier: "standard", overrides: { galery: true } }), false);
   assert.equal(withFeatures({ tier: "gold" }), false);
 
-  const theme = { ...demoSite.theme, gold: "red; background: url(//x)" };
+  const theme = { ...demoSite.theme, yellow: "red; background: url(//x)" };
   assert.equal(siteSchema.safeParse({ ...demoSite, theme }).success, false);
 });

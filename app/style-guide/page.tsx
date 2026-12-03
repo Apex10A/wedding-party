@@ -11,9 +11,23 @@ export const metadata: Metadata = {
 const FONT_TEST = "Ọlájídé Ṣadé ẹ̀ṣọ́ ọ̀rẹ́ Chineke gozie unu ụ ọ ṅ";
 
 const FONT_SAMPLES = [
-  { name: "Names: Charm 700", className: "font-script text-4xl leading-snug text-gold" },
-  { name: "Headings: Vollkorn 800", className: "text-3xl font-extrabold" },
-  { name: "Body: Vollkorn 400", className: "text-lg" },
+  { name: "Display: Anton", className: "font-display text-title leading-marks" },
+  { name: "Display: Anton, uppercase", className: "font-display text-title leading-marks uppercase" },
+  { name: "Accent: Crimson Pro italic", className: "font-accent text-3xl italic" },
+  { name: "Body: Plus Jakarta Sans", className: "text-body" },
+  { name: "Body: Plus Jakarta Sans, bold", className: "text-body font-bold" },
+];
+
+/** Every text and background pairing the design allows at any size (4.5:1 or better). */
+const TEXT_PAIRINGS = [
+  { name: "Ink on yellow", className: "bg-yellow text-ink" },
+  { name: "Ink on cream", className: "bg-cream text-ink" },
+  { name: "Tomato on cream", className: "bg-cream text-tomato" },
+  { name: "Yellow on ink", className: "bg-ink text-yellow" },
+  { name: "Cream on ink", className: "bg-ink text-cream" },
+  { name: "Yellow on green", className: "bg-green text-yellow" },
+  { name: "Cream on green", className: "bg-green text-cream" },
+  { name: "Cream on tomato", className: "bg-tomato text-cream" },
 ];
 
 /** Internal page for checking fonts, colours and package flags. */
@@ -22,32 +36,45 @@ export default async function StyleGuide() {
 
   return (
     <main>
-      <section className="bg-primary px-gutter py-section text-paper">
+      <section className="mx-auto max-w-2xl px-gutter py-section">
+        <h1 className="font-display text-names uppercase">Style guide</h1>
+        <h2 className="mt-10 font-display text-title uppercase">Font test</h2>
+        <p className="mt-2">Every dot below and tone mark should sit on its own letter.</p>
+        {FONT_SAMPLES.map((sample) => (
+          <div key={sample.name} className="mt-8">
+            <h3 className="text-label font-bold uppercase">{sample.name}</h3>
+            <p className={sample.className}>{FONT_TEST}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="bg-cream px-gutter py-section">
         <div className="mx-auto max-w-2xl">
-          <h1 className="text-4xl font-extrabold">Style guide</h1>
-          <h2 className="mt-10 text-2xl font-bold">Font test</h2>
-          <p className="mt-2">Every dot below and tone mark should sit on its own letter.</p>
-          {FONT_SAMPLES.map((sample) => (
-            <div key={sample.name} className="mt-8">
-              <h3>{sample.name}</h3>
-              <p className={sample.className}>{FONT_TEST}</p>
-            </div>
-          ))}
+          <h2 className="font-display text-title uppercase">Colours</h2>
+          <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {Object.entries(site.theme).map(([name, hex]) => (
+              <li key={name}>
+                <div className="h-16 border-2 border-ink" style={{ backgroundColor: hex }} />
+                {name} {hex}
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="mt-12 font-display text-title uppercase">Text pairings</h2>
+          <p className="mt-2">Small text may only use these.</p>
+          <ul className="mt-4 grid grid-cols-2 gap-4">
+            {TEXT_PAIRINGS.map((pairing) => (
+              <li key={pairing.name} className={`border-2 border-ink p-4 ${pairing.className}`}>
+                <span className="block font-display text-2xl uppercase">Owambe</span>
+                {pairing.name}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <section className="mx-auto max-w-2xl px-gutter py-section">
-        <h2 className="text-2xl font-bold">Colours</h2>
-        <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
-          {Object.entries(site.theme).map(([name, hex]) => (
-            <li key={name}>
-              <div className="h-16 border border-ink" style={{ backgroundColor: hex }} />
-              {name} {hex}
-            </li>
-          ))}
-        </ul>
-
-        <h2 className="mt-12 text-2xl font-bold">Package flags</h2>
+        <h2 className="font-display text-title uppercase">Package flags</h2>
         <p className="mt-2">
           These are switches only. A feature marked on is not necessarily built yet.
         </p>
