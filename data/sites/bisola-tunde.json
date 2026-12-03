@@ -37,7 +37,7 @@
       "caption": "The main event"
     }
   ],
-  "photoCredits": "Photos: McFollis, Ayo Ogunseinde, Dwayne Joe, Frankie Cordoba, Gift Habeshaw, Keesha’s Kitchen / Unsplash",
+  "photoCredits": "Couple, cast and gallery photos: McFollis, Ayo Ogunseinde, Dwayne Joe, Frankie Cordoba, Gift Habeshaw, Keesha’s Kitchen / Unsplash",
   "film": {
     "title": "Till jollof do us part",
     "rating": {
@@ -226,7 +226,13 @@
       ],
       "fabricNote": "Lace and gele, ₦85,000",
       "vendorName": "Alásọ Textiles (demo)",
-      "vendorWhatsapp": null
+      "vendorWhatsapp": null,
+      "photo": {
+        "src": "/photos/cloth-red.webp",
+        "alt": "Wine-red lace dress with gold appliqué on one shoulder",
+        "width": 720,
+        "height": 900
+      }
     },
     {
       "name": "Groom’s family",
@@ -237,7 +243,13 @@
       ],
       "fabricNote": "Lace and aso oke, ₦95,000",
       "vendorName": "Alásọ Textiles (demo)",
-      "vendorWhatsapp": null
+      "vendorWhatsapp": null,
+      "photo": {
+        "src": "/photos/cloth-green.webp",
+        "alt": "Beaded olive-green lace top with a draped gold wrapper",
+        "width": 720,
+        "height": 900
+      }
     },
     {
       "name": "Friends & well-wishers",
@@ -248,7 +260,13 @@
       ],
       "fabricNote": "Beaded lace, ₦60,000",
       "vendorName": "Òwú Fabrics (demo)",
-      "vendorWhatsapp": null
+      "vendorWhatsapp": null,
+      "photo": {
+        "src": "/photos/cloth-black.webp",
+        "alt": "Black lace dress with gold beading at the neckline",
+        "width": 720,
+        "height": 900
+      }
     }
   ],
   "gifts": {

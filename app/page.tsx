@@ -53,7 +53,7 @@ export default async function Invitation() {
       {(site.isDemo || site.photoCredits) && (
         <footer className="bg-ink px-gutter py-8 text-center text-cream">
           {site.isDemo && (
-            <p>Demo. The couple, families and venues are invented. Pictures are stock photos.</p>
+            <p>Demo. The couple, families and venues are invented.</p>
           )}
           {site.photoCredits && <p className="mt-2 text-sm">{site.photoCredits}</p>}
         </footer>
