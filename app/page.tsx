@@ -1,15 +1,19 @@
 import { AsoEbiSection } from "@/components/aso-ebi-section";
+import { DjCard } from "@/components/dj-card";
 import { EventsSection } from "@/components/events-section";
-import { GiftsSection } from "@/components/gifts-section";
+import { GallerySection } from "@/components/gallery-section";
 import { Hero } from "@/components/hero";
 import { Marquee } from "@/components/marquee";
-import { MusicSection } from "@/components/music-section";
 import { RsvpSection } from "@/components/rsvp-section";
+import { SprayCard } from "@/components/spray-card";
 import { isFeatureEnabled } from "@/lib/features";
 import { getSite } from "@/lib/site";
 
 export default async function Invitation() {
   const site = await getSite();
+  const gifts = isFeatureEnabled(site.features, "gifts") ? site.gifts : undefined;
+  // Client sites get the request form once it can really save (step 5).
+  const showDjCard = isFeatureEnabled(site.features, "music") && site.isDemo;
 
   return (
     <>
@@ -21,11 +25,16 @@ export default async function Invitation() {
           <AsoEbiSection site={site} />
         )}
         {isFeatureEnabled(site.features, "whatsappRsvp") && <RsvpSection site={site} />}
-        {isFeatureEnabled(site.features, "gifts") && site.gifts && (
-          <GiftsSection site={site} gifts={site.gifts} />
+        {(gifts || showDjCard) && (
+          <div className="bg-yellow">
+            <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-6 px-gutter pb-section lg:grid-cols-2">
+              {gifts && <SprayCard site={site} gifts={gifts} />}
+              {showDjCard && <DjCard site={site} />}
+            </div>
+          </div>
         )}
-        {isFeatureEnabled(site.features, "music") && site.playlist.length > 0 && (
-          <MusicSection site={site} />
+        {isFeatureEnabled(site.features, "gallery") && (site.gallery.length > 0 || site.isDemo) && (
+          <GallerySection site={site} />
         )}
       </main>
       {site.isDemo && (

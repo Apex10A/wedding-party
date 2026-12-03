@@ -1,8 +1,9 @@
 import Image from "next/image";
-import type { Site } from "@/lib/site-schema";
+import type { Photo } from "@/lib/site-schema";
+import { PhotoPlaceholder } from "./photo-placeholder";
 
 /** The hero photo, taped to the poster. Without one, it marks where the photo goes. */
-export function PhotoFrame({ photo }: { photo: Site["heroPhoto"] }) {
+export function PhotoFrame({ photo }: { photo: Photo | null }) {
   return (
     <div className="relative w-full max-w-md rotate-2 border-2 border-ink bg-cream p-3 shadow-poster">
       <span
@@ -20,13 +21,7 @@ export function PhotoFrame({ photo }: { photo: Site["heroPhoto"] }) {
           className="aspect-4/5 w-full border-2 border-ink object-cover"
         />
       ) : (
-        <div className="sunburst grid aspect-4/5 place-items-center border-2 border-ink">
-          <p className="-rotate-4 bg-ink px-5 py-3 text-center font-display text-title text-yellow uppercase">
-            Your photo
-            <br />
-            here
-          </p>
-        </div>
+        <PhotoPlaceholder className="aspect-4/5 text-title" />
       )}
     </div>
   );

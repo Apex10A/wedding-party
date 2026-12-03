@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { FEATURES, TIERS } from "./features.ts";
+import { SPOTIFY_PLAYLIST } from "./spotify.ts";
 
 // Theme colours end up in a style attribute, so only plain hex is accepted.
 const hexColour = z.string().regex(/^#[0-9a-f]{6}$/i, "Use a 6-digit hex colour");
@@ -53,10 +54,12 @@ export const giftsSchema = z.strictObject({
   accountNumber: z.string().regex(/^\d{10}$/),
 });
 
-export const songSchema = z.strictObject({
-  title: z.string().min(1),
-  artist: z.string().min(1),
-  youtubeId: z.string().regex(/^[\w-]{11}$/),
+const photoSchema = z.strictObject({
+  src: z.string().startsWith("/photos/"),
+  alt: z.string().min(1),
+  width: z.int().positive(),
+  height: z.int().positive(),
+  caption: z.string().optional(),
 });
 
 export const siteSchema = z.object({
@@ -71,20 +74,15 @@ export const siteSchema = z.object({
   /** Words in the scrolling strip at the top. */
   marquee: z.array(z.string().min(1)).min(1),
   /** Null: the demo shows a "Your photo here" frame, a client site shows no frame. */
-  heroPhoto: z
-    .strictObject({
-      src: z.string().startsWith("/photos/"),
-      alt: z.string().min(1),
-      width: z.int().positive(),
-      height: z.int().positive(),
-    })
-    .nullable(),
+  heroPhoto: photoSchema.nullable(),
   rsvpWhatsapp: whatsappNumber,
   events: z.array(eventSchema).min(1),
   // Optional, because Starter sites have none of these.
   asoEbiGroups: z.array(asoEbiGroupSchema).default([]),
   gifts: giftsSchema.optional(),
-  playlist: z.array(songSchema).default([]),
+  /** A public Spotify playlist, as copied from Share > Copy link. */
+  playlistUrl: z.string().regex(SPOTIFY_PLAYLIST, "Use a Spotify playlist link").optional(),
+  gallery: z.array(photoSchema).default([]),
   theme: themeSchema,
   features: z.strictObject({
     tier: z.enum(TIERS),
@@ -98,5 +96,5 @@ export type Theme = z.infer<typeof themeSchema>;
 export type WeddingEvent = z.infer<typeof eventSchema>;
 export type AsoEbiGroup = z.infer<typeof asoEbiGroupSchema>;
 export type Gifts = z.infer<typeof giftsSchema>;
-export type Song = z.infer<typeof songSchema>;
+export type Photo = z.infer<typeof photoSchema>;
 export type Site = z.infer<typeof siteSchema>;

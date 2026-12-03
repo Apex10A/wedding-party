@@ -38,7 +38,9 @@ Contrast rules (all text must pass 4.5:1):
    Top: "DAY ONE" label, event title, venue. Bottom stub: date/time and "Open map". Colours: cream, green, tomato in order.
 4. Colour card (aso-ebi): cream card, 40px striped swatch strip on top (two colours, 20px stripes), group label, colour name in Anton, "Order" link to WhatsApp.
 5. Spray card: green card, yellow Anton title, "TAP TO SPRAY" button. On tap, animate naira-note shapes (green rectangles with a gold border) falling. Respect reduced motion.
-6. DJ request card: ink card with a small vinyl SVG, playlist play button (opens official embed, never autoplay), song request form saving to Supabase.
+6. Music, in two parts:
+   - Vinyl sticker in the hero: a play button that opens Spotify's compact player, docked at the bottom of the screen with a close button. The record spins only while music plays. Never autoplay, never hide or cover the player, and leave room below the page for it.
+   - DJ request card further down: ink card with the song request form, saving to Supabase.
 7. RSVP button: ink background, yellow Anton text, full width, WhatsApp bubble icon.
 8. Tier tag: small outlined pill ("Starter", "Standard", "Premium") on demo sections only. Hidden on real client sites.
 9. Personal guest link card: dashed ink border on cream, "WELCOME, AUNTY BISI." in Anton.

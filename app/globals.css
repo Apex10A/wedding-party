@@ -36,6 +36,14 @@
 
   --shadow-poster: 8px 8px 0 var(--theme-ink); /* hard shadow, no blur */
 
+  --animate-vinyl: spin 4s linear infinite;
+
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
   --animate-marquee: marquee 90s linear infinite;
 
   @keyframes marquee {
@@ -47,16 +55,15 @@
   --spacing-gutter: 1.25rem; /* page side padding */
   --spacing-section: clamp(3.5rem, 12vw, 7rem); /* space above and below a section */
 
-  /* Thrown up past the names, then flutters down to wherever the note's own
-     transform puts it. cqw/cqh are percentages of the stage. */
-  --animate-spray: spray 2.4s cubic-bezier(0.25, 0.6, 0.4, 1) backwards;
+  /* Notes fall from above the screen to below it, tumbling and drifting. */
+  --animate-spray: spray 2.5s cubic-bezier(0.4, 0.1, 0.8, 0.8) both;
 
   @keyframes spray {
     from {
-      transform: translate(var(--from-x), 105cqh) scale(0.5);
+      transform: translate(0, -20vh);
     }
-    35% {
-      transform: translate(var(--peak-x), var(--peak-y)) rotate3d(1, 0.5, 0.3, 300deg);
+    to {
+      transform: translate(var(--drift), 110vh) rotate3d(1, 0.4, 0.5, var(--spin));
     }
   }
 }
@@ -64,6 +71,16 @@
 @layer base {
   body {
     @apply bg-yellow font-body text-body text-ink;
+  }
+
+  /* Room for the music player, so it never covers the end of the page, or a button
+     reached by keyboard or by the hero's RSVP links. */
+  html:has(#music-dock) {
+    scroll-padding-bottom: 9.5rem;
+
+    body {
+      padding-bottom: calc(9rem + env(safe-area-inset-bottom));
+    }
   }
 
   /* currentColor stays visible on both dark and light sections. */
@@ -75,11 +92,11 @@
 
 /* Custom CSS must use --theme-*: `@theme inline` never outputs the --color-* names. */
 
-/* Rays behind the placeholder photo, like an old party flyer. */
+/* Rays behind placeholder photos. Set --ray to the colour that alternates with yellow. */
 @utility sunburst {
   background: repeating-conic-gradient(
     from 0deg at 50% 60%,
-    var(--theme-tomato) 0 10deg,
+    var(--ray) 0 10deg,
     var(--theme-yellow) 10deg 20deg
   );
 }
