@@ -47,7 +47,6 @@ export const asoEbiGroupSchema = z.strictObject({
 });
 
 export const giftsSchema = z.strictObject({
-  message: z.string().min(1),
   bankName: z.string().min(1),
   accountName: z.string().min(1),
   // Nigerian (NUBAN) account numbers are always 10 digits.
@@ -65,16 +64,14 @@ const photoSchema = z.strictObject({
 const castMemberSchema = z.strictObject({
   name: z.string().min(1),
   role: z.string().min(1),
-  line: z.string().min(1),
+  line: z.string().optional(),
   /** Without a photo, the card shows the person's initial. */
   photo: photoSchema.optional(),
 });
 
 /** Words for the Nollywood-style title card, cast and credits. */
 const filmSchema = z.strictObject({
-  presenters: z.string().min(1),
   title: z.string().min(1),
-  billing: z.string().min(1),
   rating: z.strictObject({ big: z.string().min(1).max(3), small: z.string().min(1) }),
   cast: z.array(castMemberSchema).min(1),
   credits: z.array(z.strictObject({ job: z.string().min(1), name: z.string().min(1) })).min(1),
@@ -95,9 +92,8 @@ export const siteSchema = z.object({
   isDemo: z.boolean().default(false),
   // The poster hero puts each name on its own line, so it needs exactly two.
   coupleNames: z.string().regex(/^[^&]+ & [^&]+$/, "Use the form: Name & Name"),
-  hostLine: z.string().min(1),
-  greeting: localText,
-  tagline: z.string().min(1),
+  /** For parents who want their names on the invitation. Shown under the hero photo. */
+  hostLine: z.string().optional(),
   /** Words in the scrolling strip at the top. */
   marquee: z.array(z.string().min(1)).min(1),
   /** Null: the demo shows a "Your photo here" frame, a client site shows no frame. */

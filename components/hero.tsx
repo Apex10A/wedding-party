@@ -25,34 +25,17 @@ export function Hero({ site }: { site: Site }) {
   const names = site.coupleNames.split(" & ");
   const hasMarks = /\p{M}/u.test(site.coupleNames.normalize("NFD"));
   const dates = site.events.map((event) => event.startsAt);
-  const cities = [...new Set(site.events.map((event) => event.city))];
   const showRsvp = isFeatureEnabled(site.features, "whatsappRsvp");
 
   return (
     <header className="overflow-x-clip bg-yellow text-ink">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-gutter pt-6 pb-10 lg:grid-cols-[3fr_2fr]">
         <div className="flex flex-col items-start">
-          <div className="flex w-full items-center justify-between">
-            <div className="motion-safe:animate-slam" style={{ animationDelay: "350ms" }}>
-              <Sticker colours="bg-green text-cream">We’re getting married!</Sticker>
-            </div>
-            {showRsvp && (
-              <a
-                href="#rsvp"
-                className="inline-flex min-h-11 items-center text-label font-bold uppercase underline underline-offset-4 lg:hidden"
-              >
-                RSVP
-              </a>
-            )}
+          <div className="motion-safe:animate-slam" style={{ animationDelay: "350ms" }}>
+            <Sticker colours="bg-green text-cream">We’re getting married!</Sticker>
           </div>
-          <p
-            lang={site.greeting.lang}
-            className="mt-4 font-accent text-[1.625rem] leading-tight italic"
-          >
-            {site.greeting.text}
-          </p>
 
-          <div className="relative mt-3 w-full max-w-xl">
+          <div className="relative mt-5 w-full max-w-xl">
             <h1
               className={`font-display text-names uppercase ${hasMarks ? "leading-marks" : ""}`}
               style={{ fontSize: nameSize(names) }}
@@ -80,12 +63,17 @@ export function Hero({ site }: { site: Site }) {
           <p className="mt-5 font-display text-[min(2.5rem,10.2vw)] leading-none uppercase">
             {formatDateLine(dates)}
           </p>
-          <div className="mt-2 flex w-full max-w-xl items-center justify-between gap-4">
-            <div>
-              <p className="font-bold tracking-[0.12em] uppercase">{cities.join(" → ")}</p>
-              <p className="mt-3 max-w-80 font-accent text-2xl leading-tight text-balance italic">
-                {site.tagline}
-              </p>
+          <div className="mt-5 flex w-full max-w-xl items-center justify-between gap-4">
+            <div className="flex flex-col items-start gap-3">
+              {showRsvp && (
+                <a
+                  href="#rsvp"
+                  className="inline-flex min-h-13 items-center bg-ink px-6 font-display text-xl tracking-wider whitespace-nowrap text-yellow uppercase transition-colors hover:bg-green"
+                >
+                  Get your ticket
+                </a>
+              )}
+              <SectionTag feature="hero" features={site.features} />
             </div>
             {isFeatureEnabled(site.features, "music") && site.playlistUrl && (
               <div
@@ -97,22 +85,13 @@ export function Hero({ site }: { site: Site }) {
               </div>
             )}
           </div>
-          <div className="mt-6 flex items-center gap-4">
-            {showRsvp && (
-              <a
-                href="#rsvp"
-                className="inline-flex min-h-13 items-center bg-ink px-6 whitespace-nowrap font-display text-xl tracking-wider text-yellow uppercase transition-colors hover:bg-green"
-              >
-                Get your ticket
-              </a>
-            )}
-            <SectionTag feature="hero" features={site.features} />
-          </div>
         </div>
 
         <div className="flex flex-col items-center gap-10">
           {(site.heroPhoto || site.isDemo) && <PhotoFrame photo={site.heroPhoto} />}
-          <p className="max-w-md text-center text-lg text-pretty">{site.hostLine}</p>
+          {site.hostLine && (
+            <p className="max-w-md text-center text-lg text-pretty">{site.hostLine}</p>
+          )}
         </div>
       </div>
     </header>

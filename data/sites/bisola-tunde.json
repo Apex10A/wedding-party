@@ -2,18 +2,12 @@
   "slug": "bisola-tunde",
   "isDemo": true,
   "coupleNames": "Bisola & Tunde",
-  "hostLine": "The Adébáyọ̀ family of Akure and the Ọláwálé family of Lagos invite you to celebrate the wedding of their children",
   "heroPhoto": {
     "src": "/photos/hero.webp",
     "alt": "The couple holding hands, he in a black agbada with long beads, she in a black gele and gown with a gold-trimmed fan",
     "width": 960,
     "height": 1200
   },
-  "greeting": {
-    "lang": "yo",
-    "text": "Ẹ kú àbọ̀ sí ìgbéyàwó wa"
-  },
-  "tagline": "Come hungry. Come dressed. Come ready to dance.",
   "marquee": [
     "Owambe",
     "Amala",
@@ -34,29 +28,25 @@
       "src": "/photos/pre-wedding.webp",
       "alt": "The couple posing under a fringed umbrella in front of an orange wall",
       "width": 800,
-      "height": 800,
-      "caption": "Pre-wedding shoot"
+      "height": 800
     },
     {
       "src": "/photos/party.webp",
       "alt": "Friends dancing at a party",
       "width": 800,
-      "height": 800,
-      "caption": "Dance rehearsal"
+      "height": 800
     },
     {
       "src": "/photos/jollof.webp",
       "alt": "A plate of jollof rice and grilled fish with fried plantain",
       "width": 800,
       "height": 800,
-      "caption": "Why you’re really coming"
+      "caption": "The main event"
     }
   ],
-  "photoCredits": "Photos from Unsplash by McFollis, Ayo Ogunseinde, Dwayne Joe, Frankie Cordoba, Gift Habeshaw and Keesha’s Kitchen.",
+  "photoCredits": "Photos: McFollis, Ayo Ogunseinde, Dwayne Joe, Frankie Cordoba, Gift Habeshaw, Keesha’s Kitchen / Unsplash",
   "film": {
-    "presenters": "The Adébáyọ̀ and Ọláwálé families present",
     "title": "Till jollof do us part",
-    "billing": "Starring Bisola & Tunde, with both families as themselves",
     "rating": {
       "big": "O",
       "small": "for owambe"
@@ -65,7 +55,6 @@
       {
         "name": "Bisola",
         "role": "The Bride",
-        "line": "Said yes before he finished the question.",
         "photo": {
           "src": "/photos/bride.webp",
           "alt": "Bisola smiling in a fringed black gele and beaded choker",
@@ -76,7 +65,6 @@
       {
         "name": "Tunde",
         "role": "The Groom",
-        "line": "Has been practising his prostration since December.",
         "photo": {
           "src": "/photos/groom.webp",
           "alt": "Tunde in an embroidered black fila and long beads",
@@ -87,7 +75,6 @@
       {
         "name": "Mummy Adébáyọ̀",
         "role": "The Chief Judge",
-        "line": "Three geles. One day. No apologies.",
         "photo": {
           "src": "/photos/mum-adebayo.webp",
           "alt": "An older woman in a bright patterned headwrap, looking away with her chin up",
@@ -98,7 +85,6 @@
       {
         "name": "Mummy Ọláwálé",
         "role": "The Sponsor",
-        "line": "Still asking why there are two caterers.",
         "photo": {
           "src": "/photos/mum-olawale.webp",
           "alt": "A woman with short hair and pearl earrings, smiling",
@@ -108,13 +94,11 @@
       },
       {
         "name": "Simi",
-        "role": "The Chief Bridesmaid",
-        "line": "Keeper of the bride’s phone, shoes and secrets."
+        "role": "The Chief Bridesmaid"
       },
       {
         "name": "Kunle",
         "role": "The Best Man",
-        "line": "Lost the ring once. It will not happen again.",
         "photo": {
           "src": "/photos/best-man.webp",
           "alt": "A young man in a grey suit with a very serious face",
@@ -133,24 +117,12 @@
         "name": "Everyone who prayed for us"
       },
       {
-        "job": "Stunts",
-        "name": "Tunde, prostrating"
-      },
-      {
         "job": "Catering",
         "name": "Three aunties who won’t share the recipe"
       },
       {
-        "job": "Soundtrack",
-        "name": "The DJ, with your requests"
-      },
-      {
-        "job": "Crowd control",
-        "name": "The two alagas"
-      },
-      {
         "job": "Special thanks",
-        "name": "You, for coming"
+        "name": "You"
       }
     ],
     "closing": "After-party? Obviously.",
@@ -174,11 +146,6 @@
           "lang": "yo",
           "text": "Ayọ̀ kò ní tán nílé yín",
           "english": "Joy will never run out in your house"
-        },
-        {
-          "lang": "yo",
-          "text": "Ẹ káàbọ̀, ẹ jókòó, ẹ jẹun",
-          "english": "Welcome, sit down, eat"
         }
       ]
     },
@@ -195,11 +162,6 @@
           "lang": "yo",
           "text": "Ọlá kò ní kúrò nílé yín",
           "english": "Honour will never leave your house"
-        },
-        {
-          "lang": "yo",
-          "text": "Ẹ wọlé, ẹ jó, ẹ yọ̀",
-          "english": "Come in, dance, rejoice"
         }
       ]
     }
@@ -220,47 +182,33 @@
     {
       "kind": "introduction",
       "title": "Introduction",
-      "localTitle": {
-        "lang": "yo",
-        "text": "Mọ̀ mí, n mọ̀ ọ́"
-      },
       "startsAt": "2027-02-11T16:00:00+01:00",
       "venue": "The Adébáyọ̀ family compound",
       "city": "Akure",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Akure%2C+Ondo+State%2C+Nigeria",
-      "dressCode": "Smart native, any colour you like",
-      "note": "Tunde’s people come to greet Bisola’s people. Family and close friends only.",
+      "dressCode": "Native, any colour",
       "sort": 1
     },
     {
       "kind": "traditional",
       "title": "Traditional engagement",
-      "localTitle": {
-        "lang": "yo",
-        "text": "Ìdána"
-      },
       "startsAt": "2027-02-12T11:00:00+01:00",
       "venue": "Ìmọ́lẹ̀ Gardens Hall",
       "city": "Akure",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Akure%2C+Ondo+State%2C+Nigeria",
-      "dressCode": "Your aso-ebi, with gele or fila",
-      "note": "Prostrating, the proposal letter, two alagas and plenty of jollof.",
+      "dressCode": "Your aso-ebi",
       "sort": 2
     },
     {
       "kind": "white",
       "title": "White wedding",
-      "localTitle": {
-        "lang": "yo",
-        "text": "Ìgbéyàwó"
-      },
       "startsAt": "2027-02-13T12:00:00+01:00",
-      "venue": "Chapel of the Morning Star, then Iyùn Hall",
+      "venue": "Chapel of the Morning Star",
       "city": "Lagos",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lagos%2C+Nigeria",
-      "dressCode": "Suits, gowns or full native, with a touch of gold",
-      "note": "12 noon means 12 noon. Please leave African time at home.",
-      "sort": 3
+      "dressCode": "Formal or full native",
+      "sort": 3,
+      "note": "12 noon means 12 noon."
     }
   ],
   "asoEbiGroups": [
@@ -271,7 +219,7 @@
         "#C23A1F",
         "#FFC93C"
       ],
-      "fabricNote": "5 yards of lace with gele, ₦85,000",
+      "fabricNote": "Lace and gele, ₦85,000",
       "vendorName": "Alásọ Textiles (demo)",
       "vendorWhatsapp": null
     },
@@ -282,7 +230,7 @@
         "#0A5C36",
         "#FFC93C"
       ],
-      "fabricNote": "Aso oke set with fila or gele, ₦95,000",
+      "fabricNote": "Aso oke, ₦95,000",
       "vendorName": "Alásọ Textiles (demo)",
       "vendorWhatsapp": null
     },
@@ -293,13 +241,12 @@
         "#14110F",
         "#FFC93C"
       ],
-      "fabricNote": "6 yards of ankara, ₦30,000",
+      "fabricNote": "Ankara, ₦30,000",
       "vendorName": "Òwú Fabrics (demo)",
       "vendorWhatsapp": null
     }
   ],
   "gifts": {
-    "message": "Your presence is the gift. If you would still like to bless us, here is where to send it.",
     "bankName": "Demo Bank",
     "accountName": "Bisola and Tunde (demo)",
     "accountNumber": "0000000000"

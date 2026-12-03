@@ -6,10 +6,10 @@ import { accentFont, bodyFont, displayFont } from "./fonts";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { coupleNames, events, tagline, isDemo } = await getSite();
+  const { coupleNames, events, isDemo } = await getSite();
   const title = `${coupleNames} are getting married!`;
   const cities = [...new Set(events.map((event) => event.city))].join(" and ");
-  const description = `${formatDateLine(events.map((event) => event.startsAt))}, ${cities}. ${tagline}`;
+  const description = `${formatDateLine(events.map((event) => event.startsAt))}, ${cities}`;
 
   return {
     title: { default: title, template: `%s | ${coupleNames}` },

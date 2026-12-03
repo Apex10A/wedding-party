@@ -23,7 +23,6 @@ export function EventsSection({ site }: { site: Site }) {
           </li>
         ))}
       </ol>
-      {site.isDemo && <p>Demo: the venues are invented, so each map shows the city.</p>}
     </PosterSection>
   );
 }

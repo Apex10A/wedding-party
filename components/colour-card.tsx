@@ -19,13 +19,12 @@ export function ColourCard({ group, coupleNames }: { group: AsoEbiGroup; coupleN
           <p className="text-label font-bold uppercase">{group.name}</p>
           <h3 className="font-display text-2xl uppercase">{group.colourName}</h3>
           <p className="mt-1 text-sm">{group.fabricNote}</p>
-          <p className="text-sm">{group.vendorName}</p>
         </div>
         <a
           href={whatsappLink(group.vendorWhatsapp, asoEbiMessage(coupleNames, group))}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Order on WhatsApp: ${group.name}`}
+          aria-label={`Order for ${group.name} from ${group.vendorName}, on WhatsApp`}
           className="inline-flex min-h-11 min-w-11 items-center justify-center font-bold underline underline-offset-4 hover:decoration-4"
         >
           Order

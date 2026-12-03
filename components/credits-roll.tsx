@@ -36,7 +36,7 @@ export function CreditsRoll({ children }: { children: ReactNode }) {
         onClick={() => setIsRolling(!isRolling)}
         className="min-h-11 cursor-pointer font-bold underline underline-offset-4 hover:decoration-4 motion-reduce:hidden"
       >
-        {isRolling ? "Skip to the end" : "Roll the credits again"}
+        {isRolling ? "Skip" : "Replay"}
       </button>
     </>
   );
