@@ -14,7 +14,7 @@ type Props = {
 /** One full-width colour band with a poster title and, on the demo, its package tag. */
 export function PosterSection({ id, title, feature, features, colours, children }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={colours}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`lazy-section ${colours}`}>
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 px-gutter py-section">
         <div className="flex w-full items-start justify-between gap-4">
           <h2 id={`${id}-title`} className="font-display text-title text-balance uppercase">

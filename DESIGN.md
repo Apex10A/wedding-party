@@ -37,14 +37,23 @@ Contrast rules (all text must pass 4.5:1):
 3. Ticket (event card): 2px ink border, coloured body, dashed perforation line, two half-circle notches at the perforation in the page background colour.
    Top: "DAY ONE" label, event title, venue. Bottom stub: date/time and "Open map". Colours: cream, green, tomato in order.
 4. Colour card (aso-ebi): cream card, 40px striped swatch strip on top (two colours, 20px stripes), group label, colour name in Anton, "Order" link to WhatsApp.
-5. Spray card: green card, yellow Anton title, "TAP TO SPRAY" button. On tap, animate naira-note shapes (green rectangles with a gold border) falling. Respect reduced motion.
+5. Spray card: green card, yellow Anton title, a wad of notes to flick upwards, and an "OR TAP TO SPRAY" button for anyone who can't swipe. Invented notes (green rectangles with a gold border and the couple's initials) fly and fall. Respect reduced motion.
 6. Music, in two parts:
    - Vinyl sticker in the hero: a play button that opens Spotify's compact player, docked at the bottom of the screen with a close button. The record spins only while music plays. Never autoplay, never hide or cover the player, and leave room below the page for it.
    - DJ request card further down: ink card with the song request form, saving to Supabase.
 7. RSVP button: ink background, yellow Anton text, full width, WhatsApp bubble icon.
 8. Tier tag: small outlined pill ("Starter", "Standard", "Premium") on demo sections only. Hidden on real client sites.
 9. Personal guest link card: dashed ink border on cream, "WELCOME, AUNTY BISI." in Anton.
-10. Credits footer (Premium): ink band, "AFTER-PARTY? OBVIOUSLY.", Nollywood-style credits lines.
+10. Credits (Premium): ink band, Nollywood-style credits that roll once when reached, then "AFTER-PARTY? OBVIOUSLY."
+11. Title card (Premium): film poster directly above "Meet the cast", introduced by "If our wedding were a Nollywood film". Dark rays, title in yellow Anton with a tomato hard shadow, "Rated O" sticker.
+12. Cast card (Premium): photo or initial on rays, then an ink panel with the name, "as The Bride" and a joke. A swipe row on phones, a grid on wide screens.
+13. Oriki (Premium): green band, family name in yellow Anton, Yoruba lines in the accent font with the English below.
+
+## Motion
+- Mobile first: react to thumbs and scrolling, not to a cursor. CSS first, no animation library.
+- The poster builds itself on load in about a second: names, stickers, photo.
+- Swipe rows only for fun sections (cast). Never hide events, aso-ebi or RSVP off to the side, and never turn vertical scrolling into sideways movement.
+- Everything has a still version for `prefers-reduced-motion`.
 
 ## Imagery (photos)
 Photos are part of the design. They get the same poster treatment so they never look pasted on.
@@ -60,4 +69,6 @@ Performance:
 
 Storage (from step 5): the couple uploads to Supabase Storage. `site_images` records each photo's role: hero, gallery, event or aso-ebi.
 
-Demo: no photos of real people without their written consent. Use clearly marked "Your photo here" frames, or fabric, food and venue shots.
+Demo: no photos of real people without their written consent, except stock photos whose licence allows this use. Say in the footer that they are stock photos, and credit them. Otherwise use "Your photo here" frames.
+
+Full-size originals go in `assets/images/`, which git ignores. Only small WebP versions go in `public/photos/`.

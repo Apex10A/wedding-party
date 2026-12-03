@@ -19,6 +19,7 @@ npm run build
 | `app/` | Routes, fonts and design tokens (`globals.css`) |
 | `components/` | Shared UI |
 | `data/sites/*.json` | Per-client config: names, theme colours, package flags. Local stand-in for Supabase until step 5 |
+| `assets/fonts/` | Fonts for the WhatsApp share image only. Rebuilt by `scripts/build-og-font.py` |
 | `lib/features.ts` | Which package includes which feature |
 | `lib/site-schema.ts` | Shape of the client config, checked at build time |
 | `lib/site.ts` | The one place site data is loaded |

@@ -3,6 +3,7 @@ import { test } from "node:test";
 import demoSite from "../data/sites/bisola-tunde.json" with { type: "json" };
 import { countdown, formatDateLine, formatDay, formatTime, lagosDay } from "./dates.ts";
 import { siteSchema } from "./site-schema.ts";
+import { ogText } from "./og-text.ts";
 import { playlistUri } from "./spotify.ts";
 import { asoEbiMessage, rsvpMessage, whatsappLink } from "./whatsapp.ts";
 
@@ -60,9 +61,9 @@ test("aso-ebi order names the group, colour and fabric", () => {
   assert.match(message, /Group: Bride’s family\nColour: Tomato & gold\nFabric: 5 yards of lace/);
 });
 
-test("a Starter site needs no aso-ebi, gifts or playlist", () => {
-  const { asoEbiGroups, gifts, playlistUrl, ...starter } = demoSite;
-  assert.ok(asoEbiGroups && gifts && playlistUrl);
+test("a Starter site needs no aso-ebi, gifts, playlist, film or oriki", () => {
+  const { asoEbiGroups, gifts, playlistUrl, film, oriki, ...starter } = demoSite;
+  assert.ok(asoEbiGroups && gifts && playlistUrl && film && oriki);
   assert.equal(siteSchema.safeParse(starter).success, true);
 });
 
@@ -81,4 +82,11 @@ test("a Spotify share link becomes a playlist URI, and other links are rejected"
   assert.equal(valid(`${link}?si=abc123`), true);
   assert.equal(valid(`https://open.spotify.com/track/${id}`), false);
   assert.equal(valid(`https://open.spotify.com.evil.com/playlist/${id}`), false);
+});
+
+test("share image text swaps in ready-made letters, however the name was typed", () => {
+  // Ẹ̀ is the first ready-made letter and Ọ́ the fourth. Ú and Ṣ exist in Unicode.
+  assert.equal(ogText("ẹ̀ọ́".normalize("NFD")), "");
+  assert.equal(ogText("ọ́"), "");
+  assert.equal(ogText("Olúṣẹ"), "OLÚṢẸ");
 });

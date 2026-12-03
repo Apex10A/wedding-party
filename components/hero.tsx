@@ -17,6 +17,10 @@ function nameSize(names: string[]): string {
   return `min(${Math.min(30, 178 / length)}vw, ${Math.min(13, 78 / length)}rem)`;
 }
 
+/**
+ * The poster builds itself on load: names first, because they matter most, then the
+ * stickers, then the photo. It is all CSS, so it doesn’t wait for JavaScript.
+ */
 export function Hero({ site }: { site: Site }) {
   const names = site.coupleNames.split(" & ");
   const hasMarks = /\p{M}/u.test(site.coupleNames.normalize("NFD"));
@@ -29,7 +33,9 @@ export function Hero({ site }: { site: Site }) {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-gutter pt-6 pb-10 lg:grid-cols-[3fr_2fr]">
         <div className="flex flex-col items-start">
           <div className="flex w-full items-center justify-between">
-            <Sticker colours="bg-green text-cream">We’re getting married!</Sticker>
+            <div className="motion-safe:animate-slam" style={{ animationDelay: "350ms" }}>
+              <Sticker colours="bg-green text-cream">We’re getting married!</Sticker>
+            </div>
             {showRsvp && (
               <a
                 href="#rsvp"
@@ -51,14 +57,22 @@ export function Hero({ site }: { site: Site }) {
               className={`font-display text-names uppercase ${hasMarks ? "leading-marks" : ""}`}
               style={{ fontSize: nameSize(names) }}
             >
-              <span className="block">{names[0]}</span>{" "}
+              <span className="block origin-left motion-safe:animate-slam">{names[0]}</span>{" "}
               {/* This row is as tall as the sticker, so the sticker never covers a name. */}
               <span className="flex h-26 items-center font-accent text-8xl text-tomato italic">
                 &amp;
               </span>{" "}
-              <span className="block">{names[1]}</span>
+              <span
+                className="block origin-left motion-safe:animate-slam"
+                style={{ animationDelay: "150ms" }}
+              >
+                {names[1]}
+              </span>
             </h1>
-            <div className="absolute top-1/2 right-0 -translate-y-1/2 sm:right-1/4">
+            <div
+              className="absolute top-1/2 right-0 -translate-y-1/2 motion-safe:animate-slam sm:right-1/4"
+              style={{ animationDelay: "500ms" }}
+            >
               <CountdownSticker first={dates[0]} last={dates[dates.length - 1]} />
             </div>
           </div>
@@ -74,7 +88,10 @@ export function Hero({ site }: { site: Site }) {
               </p>
             </div>
             {isFeatureEnabled(site.features, "music") && site.playlistUrl && (
-              <div className="flex flex-col items-center gap-2">
+              <div
+                className="flex flex-col items-center gap-2 motion-safe:animate-slam"
+                style={{ animationDelay: "650ms" }}
+              >
                 <VinylSticker playlistUrl={site.playlistUrl} />
                 <SectionTag feature="music" features={site.features} />
               </div>
