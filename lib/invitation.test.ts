@@ -4,6 +4,7 @@ import demoSite from "../data/sites/bisola-tunde.json" with { type: "json" };
 import { countdown, formatDateLine, formatDay, formatTime, lagosDay } from "./dates.ts";
 import { siteSchema } from "./site-schema.ts";
 import { asoEbiMessage, rsvpMessage, whatsappLink } from "./whatsapp.ts";
+import { playerUrl } from "./youtube.ts";
 
 test("WhatsApp link carries the whole message, including & and line breaks", () => {
   const message = rsvpMessage("Bisola & Tunde");
@@ -70,4 +71,10 @@ test("a mistyped account number or YouTube ID is rejected", () => {
   assert.equal(siteSchema.safeParse({ ...demoSite, gifts }).success, false);
   const playlist = [{ ...demoSite.playlist[0], youtubeId: "https://youtu.be/x" }];
   assert.equal(siteSchema.safeParse({ ...demoSite, playlist }).success, false);
+});
+
+test("the playlist queue starts with the tapped song, then loops through the rest", () => {
+  const url = new URL(playerUrl(["a", "b", "c"], 1));
+  assert.equal(url.pathname, "/embed/b");
+  assert.equal(url.searchParams.get("playlist"), "b,c,a");
 });

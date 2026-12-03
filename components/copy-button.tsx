@@ -24,7 +24,8 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
       >
         {label}
       </button>
-      <p role="status" className="min-h-6">
+      {/* Always on the page so screen readers notice the change. Empty, it takes no space. */}
+      <p role="status" className="empty:-mt-4">
         {status === "copied" && "Copied"}
         {status === "failed" && "Couldn’t copy. Press and hold the number instead."}
       </p>

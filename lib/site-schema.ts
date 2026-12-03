@@ -59,6 +59,14 @@ export const songSchema = z.strictObject({
   youtubeId: z.string().regex(/^[\w-]{11}$/),
 });
 
+const photoSchema = z.strictObject({
+  src: z.string().startsWith("/photos/"),
+  alt: z.string().min(1),
+  width: z.int().positive(),
+  height: z.int().positive(),
+  caption: z.string().optional(),
+});
+
 export const siteSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   /** Fictional showcase site: labels invented details in the UI. */
@@ -71,20 +79,14 @@ export const siteSchema = z.object({
   /** Words in the scrolling strip at the top. */
   marquee: z.array(z.string().min(1)).min(1),
   /** Null: the demo shows a "Your photo here" frame, a client site shows no frame. */
-  heroPhoto: z
-    .strictObject({
-      src: z.string().startsWith("/photos/"),
-      alt: z.string().min(1),
-      width: z.int().positive(),
-      height: z.int().positive(),
-    })
-    .nullable(),
+  heroPhoto: photoSchema.nullable(),
   rsvpWhatsapp: whatsappNumber,
   events: z.array(eventSchema).min(1),
   // Optional, because Starter sites have none of these.
   asoEbiGroups: z.array(asoEbiGroupSchema).default([]),
   gifts: giftsSchema.optional(),
   playlist: z.array(songSchema).default([]),
+  gallery: z.array(photoSchema).default([]),
   theme: themeSchema,
   features: z.strictObject({
     tier: z.enum(TIERS),
@@ -98,5 +100,6 @@ export type Theme = z.infer<typeof themeSchema>;
 export type WeddingEvent = z.infer<typeof eventSchema>;
 export type AsoEbiGroup = z.infer<typeof asoEbiGroupSchema>;
 export type Gifts = z.infer<typeof giftsSchema>;
+export type Photo = z.infer<typeof photoSchema>;
 export type Song = z.infer<typeof songSchema>;
 export type Site = z.infer<typeof siteSchema>;
