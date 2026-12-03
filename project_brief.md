@@ -72,7 +72,9 @@ Tier tags ("Starter" / "Standard" / "Premium") can label each section so a clien
 - `guests(id, site_id, name, token, group_id, rsvp_status, party_size, created_at)`: `token` is unguessable and used for personal links
 - `rsvps(id, site_id, guest_id nullable, name, attending, party_size, message, created_at)`
 - `song_requests(id, site_id, guest_name, song, artist, created_at)`
-- `site_images`: each uploaded photo and its role (hero, gallery, event, aso-ebi). Columns to be proposed in step 5
+- `site_images`: each uploaded photo and its role. Not created yet: it comes with the photo upload page
+
+The real tables and rules are in `supabase/migrations/`.
 
 **RLS**
 

@@ -41,7 +41,7 @@ Contrast rules (all text must pass 4.5:1):
 6. Music, in two parts:
    - Vinyl sticker in the hero: a play button that opens Spotify's compact player, docked at the bottom of the screen with a close button. The record spins only while music plays. Never autoplay, never hide or cover the player, and leave room below the page for it.
    - DJ request card further down: ink card with the song request form, saving to Supabase.
-7. RSVP button: ink background, yellow Anton text, full width, WhatsApp bubble icon.
+7. RSVP: Standard and Premium get a short form (coming or not, name, how many, message). Starter gets a full-width WhatsApp button, ink with yellow Anton text and a bubble icon.
 8. Tier tag: small outlined pill ("Starter", "Standard", "Premium"). Off for now. Set `showTierTags` to true in the site's JSON to show a client what each package includes.
 9. Personal guest link card: dashed ink border on cream, "WELCOME, AUNTY BISI." in Anton.
 10. Credits (Premium): ink band, big Nollywood-style credits that roll for about 25 seconds through a window 80% of the screen tall, starting once it fills most of the screen, then "AFTER-PARTY? OBVIOUSLY."
@@ -54,7 +54,7 @@ Few words. Too much text overwhelms guests and makes the page look AI-written.
 - Never add a sentence that explains the heading, button or picture next to it.
 - Keep only what a guest needs: who, when, where, what to wear, how to reply, where to send a gift.
 - At most one joke per section.
-- Demo notes only where someone could be misled: the bank account, the song request form and the footer.
+- Demo notes only where someone could be misled: the bank account and the footer.
 
 ## Motion
 - Mobile first: react to thumbs and scrolling, not to a cursor. CSS first, no animation library.
