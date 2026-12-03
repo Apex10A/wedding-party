@@ -16,8 +16,7 @@ export default async function Invitation() {
   const site = await getSite();
   const gifts = isFeatureEnabled(site.features, "gifts") ? site.gifts : undefined;
   const film = isFeatureEnabled(site.features, "titleCard") ? site.film : undefined;
-  // Client sites get the request form once it can really save (step 5).
-  const showDjCard = isFeatureEnabled(site.features, "music") && site.isDemo;
+  const showDjCard = isFeatureEnabled(site.features, "music");
 
   return (
     <>

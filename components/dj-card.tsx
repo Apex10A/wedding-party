@@ -1,8 +1,7 @@
 import type { Site } from "@/lib/site-schema";
 import { PosterCard } from "./poster-card";
-import { SongRequestDemo } from "./song-request-demo";
+import { SongRequestForm } from "./song-request-form";
 
-/** MOCK form inside, so the page shows this card on the demo only until step 5. */
 export function DjCard({ site }: { site: Site }) {
   return (
     <PosterCard
@@ -12,7 +11,7 @@ export function DjCard({ site }: { site: Site }) {
       features={site.features}
       colours="bg-ink text-cream"
     >
-      <SongRequestDemo />
+      <SongRequestForm />
     </PosterCard>
   );
 }

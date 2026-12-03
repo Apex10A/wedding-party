@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { formatDateLine } from "@/lib/dates";
 import { ogFonts } from "@/lib/og-fonts";
@@ -24,9 +25,13 @@ function raysImage(colour: string): string {
 
 /**
  * The picture WhatsApp shows with the link. WhatsApp sometimes crops it to a small
- * square, so the names and dates sit in the middle 630px.
+ * square, so the names and dates sit in the middle 630px. The finished picture is cached,
+ * because WhatsApp gives up on slow ones.
  */
-export default async function ShareImage() {
+async function drawShareImage() {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 300, expire: 60 * 60 * 24 * 365 });
+
   const { coupleNames, events, theme } = await getSite();
   const names = coupleNames.split(" & ");
   const length = Math.max(...names.map((n) => n.normalize("NFD").replace(/\p{M}/gu, "").length));
@@ -36,7 +41,7 @@ export default async function ShareImage() {
     lineHeight: hasMarks ? 1.35 : 1.02,
   };
 
-  return new ImageResponse(
+  const image = new ImageResponse(
     <div
       style={{
         width: "100%",
@@ -98,4 +103,9 @@ export default async function ShareImage() {
     </div>,
     { ...size, fonts: await ogFonts() },
   );
+  return image.arrayBuffer();
+}
+
+export default async function Image() {
+  return new Response(await drawShareImage(), { headers: { "Content-Type": contentType } });
 }

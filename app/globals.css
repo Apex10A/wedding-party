@@ -46,6 +46,25 @@
     }
   }
 
+  /* Paper bursting out of a "sent" card: up and out, then down and gone. */
+  --animate-confetti: confetti 1.6s 250ms both;
+
+  @keyframes confetti {
+    from {
+      transform: scale(0);
+      animation-timing-function: cubic-bezier(0.1, 0.7, 0.4, 1);
+    }
+    40% {
+      opacity: 1;
+      transform: translate(var(--x), var(--y)) rotate(200deg);
+      animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+    }
+    to {
+      opacity: 0;
+      transform: translate(calc(var(--x) * 1.3), calc(var(--y) + 18rem)) rotate(620deg);
+    }
+  }
+
   /* Leaves the finger, rises to its peak, then tumbles off the bottom of the screen. */
   --animate-flick: flick 2s both;
 

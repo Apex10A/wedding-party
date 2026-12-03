@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --test lib/*.test.ts",
+    "site:sql": "node scripts/site-sql.ts",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

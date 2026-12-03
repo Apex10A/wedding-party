@@ -1,12 +1,12 @@
 import Image from "next/image";
 import type { AsoEbiGroup } from "@/lib/site-schema";
-import { asoEbiMessage, whatsappLink } from "@/lib/whatsapp";
+import { OrderButton } from "./order-button";
 
 /**
- * One aso-ebi group: the outfit, its two colours as cloth stripes, and an order link.
+ * One aso-ebi group: the outfit, its two colours as cloth stripes, and an order button.
  * The photo sits beside the text on phones, so all the groups fit in one short scroll.
  */
-export function ColourCard({ group, coupleNames }: { group: AsoEbiGroup; coupleNames: string }) {
+export function ColourCard({ group }: { group: AsoEbiGroup }) {
   const [first, second] = group.stripes;
   const { photo } = group;
 
@@ -38,15 +38,11 @@ export function ColourCard({ group, coupleNames }: { group: AsoEbiGroup; coupleN
             <h3 className="mt-1 font-display text-3xl leading-tight uppercase">{group.colourName}</h3>
             <p className="mt-2 text-sm">{group.fabricNote}</p>
           </div>
-          <a
-            href={whatsappLink(group.vendorWhatsapp, asoEbiMessage(coupleNames, group))}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Order for ${group.name} from ${group.vendorName}, on WhatsApp`}
-            className="inline-flex min-h-11 items-center bg-ink px-5 font-display tracking-wider text-yellow uppercase transition-colors hover:bg-green"
-          >
-            Order
-          </a>
+          <OrderButton
+            groupName={group.name}
+            colourName={group.colourName}
+            fabricNote={group.fabricNote}
+          />
         </div>
       </div>
     </article>
