@@ -1,6 +1,9 @@
 {
   "slug": "bisola-tunde",
+  "isDemo": true,
   "coupleNames": "Bisola & Tunde",
+  "hostLine": "The Adébáyọ̀ family of Akure and the Ọláwálé family of Lagos invite you to celebrate the wedding of their children",
+  "rsvpWhatsapp": null,
   "theme": {
     "primary": "#5A1424",
     "gold": "#C9A24B",
@@ -12,5 +15,37 @@
     "tier": "premium",
     "overrides": {},
     "showTierTags": true
-  }
+  },
+  "events": [
+    {
+      "kind": "introduction",
+      "title": "Introduction",
+      "startsAt": "2027-02-13T13:00:00+01:00",
+      "venue": "The Adébáyọ̀ family home, Akure",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Akure%2C+Ondo+State%2C+Nigeria",
+      "dressCode": "Smart native, in any colour you like",
+      "note": "Tunde’s people come to greet Bisola’s people. Family and close friends only.",
+      "sort": 1
+    },
+    {
+      "kind": "traditional",
+      "title": "Traditional engagement",
+      "startsAt": "2027-04-10T11:00:00+01:00",
+      "venue": "Ìmọ́lẹ̀ Gardens Hall, Akure",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Akure%2C+Ondo+State%2C+Nigeria",
+      "dressCode": "Aso oke, lace or ankara, with gele and fila in burgundy or gold",
+      "note": "Prostrating, the proposal letter, two alagas and plenty of jollof. Come hungry.",
+      "sort": 2
+    },
+    {
+      "kind": "white",
+      "title": "White wedding",
+      "startsAt": "2027-04-17T10:00:00+01:00",
+      "venue": "Chapel of the Morning Star, Lagos, then Iyùn Hall for the reception",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lagos%2C+Nigeria",
+      "dressCode": "Formal. Suits, gowns or full native, with a touch of emerald",
+      "note": "10 a.m. means 10 a.m. Please leave African time at home.",
+      "sort": 3
+    }
+  ]
 }

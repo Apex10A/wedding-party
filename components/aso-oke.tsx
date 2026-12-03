@@ -1,0 +1,124 @@
+/**
+ * Aso oke drawn as SVG patterns. The real cloth is woven in narrow strips sewn
+ * side by side, so the drawing is too: each strip is one repeating tile, 56px wide.
+ * Colours come from the theme, and it costs under 2 KB instead of a photo.
+ */
+const STRIP = 56;
+const TILE_HEIGHT = 112;
+
+/** Slim lozenge, like an inlaid motif between the stripes. */
+function Lozenge({ y, className }: { y: number; className: string }) {
+  return <path className={className} d={`M28 ${y}l8 18-8 18-8-18z`} />;
+}
+
+/** Pairs of small holes, the openwork that marks out "onijawu" aso oke. */
+function Eyelets({ rows, className }: { rows: number[]; className: string }) {
+  return rows.flatMap((y) =>
+    [23, 33].map((x) => (
+      <ellipse key={`${x}-${y}`} className={className} cx={x} cy={y} rx="2" ry="3.5" />
+    )),
+  );
+}
+
+function Stripe({ x, width, className }: { x: number; width: number; className: string }) {
+  return <rect x={x} width={width} height={TILE_HEIGHT} className={className} />;
+}
+
+const VARIANTS = ["gold", "emerald", "ivory"] as const;
+type Variant = (typeof VARIANTS)[number];
+
+const tile = { width: STRIP, height: TILE_HEIGHT, patternUnits: "userSpaceOnUse" } as const;
+
+/** Pattern definitions. Render once per page, before any cloth. */
+export function AsoOkeDefs() {
+  return (
+    <svg aria-hidden="true" width="0" height="0" className="absolute">
+      <defs>
+        <pattern id="weft" width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="4" height="1" className="fill-ink/25" />
+        </pattern>
+
+        <pattern id="cloth-gold" {...tile}>
+          <Stripe x={0} width={STRIP} className="fill-gold" />
+          {[2, 6, 10, 44, 48, 52].map((x) => (
+            <Stripe key={x} x={x} width={2} className="fill-primary" />
+          ))}
+          <Eyelets rows={[7, 21, 35, 49, 63, 77, 91, 105]} className="fill-primary" />
+        </pattern>
+
+        <pattern id="cloth-emerald" {...tile}>
+          <Stripe x={0} width={STRIP} className="fill-accent" />
+          {[4, 8, 12, 42, 46, 50].map((x) => (
+            <Stripe key={x} x={x} width={2} className="fill-gold" />
+          ))}
+          <Lozenge y={10} className="fill-paper" />
+          <Eyelets rows={[60, 74, 88, 102]} className="fill-ink" />
+        </pattern>
+
+        <pattern id="cloth-ivory" {...tile}>
+          <Stripe x={0} width={STRIP} className="fill-primary" />
+          <Stripe x={4} width={6} className="fill-paper" />
+          <Stripe x={14} width={2} className="fill-gold" />
+          <Stripe x={20} width={16} className="fill-gold" />
+          <Stripe x={26} width={4} className="fill-primary" />
+          <Stripe x={40} width={2} className="fill-gold" />
+          <Stripe x={46} width={6} className="fill-paper" />
+        </pattern>
+
+        {VARIANTS.map((variant) => (
+          <pattern
+            key={variant}
+            id={`cloth-${variant}-across`}
+            href={`#cloth-${variant}`}
+            patternTransform="rotate(90)"
+          />
+        ))}
+
+        <pattern id="fringe" width="4" height="24" patternUnits="userSpaceOnUse">
+          <rect width="2" height="24" className="fill-gold" />
+        </pattern>
+      </defs>
+    </svg>
+  );
+}
+
+function Cloth({ fill, className }: { fill: string; className: string }) {
+  return (
+    <svg aria-hidden="true" width="100%" className={`block ${className}`}>
+      <rect width="100%" height="100%" fill={`url(#${fill})`} />
+      <rect width="100%" height="100%" fill="url(#weft)" />
+    </svg>
+  );
+}
+
+// Enough strips to cover a 2000px-wide screen; narrower screens crop both ends.
+const STRIP_COUNT = 37;
+const CENTRE = (STRIP_COUNT - 1) / 2;
+
+/** Fringed shawl for the hero. Strips drop in one by one from the centre. */
+export function AsoOkeShawl({ className }: { className: string }) {
+  return (
+    <div className={`flex justify-center overflow-hidden ${className}`}>
+      {Array.from({ length: STRIP_COUNT }, (_, i) => {
+        const distance = Math.abs(i - CENTRE);
+        return (
+          <div
+            key={i}
+            className="flex w-14 shrink-0 flex-col motion-safe:animate-strip-drop"
+            style={{ animationDelay: `${Math.min(distance, 12) * 110}ms` }}
+          >
+            <Cloth fill={`cloth-${VARIANTS[distance % VARIANTS.length]}`} className="grow" />
+            <svg aria-hidden="true" width="100%" height="24" className="block">
+              <rect width="100%" height="100%" fill="url(#fringe)" />
+            </svg>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** One strip laid sideways, used as a divider between chapters. */
+export function AsoOkeBand({ variant }: { variant: Variant }) {
+  return <Cloth fill={`cloth-${variant}-across`} className="h-14" />;
+}

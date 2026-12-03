@@ -12,9 +12,30 @@ export const themeSchema = z.strictObject({
   accent: hexColour,
 });
 
+export const EVENT_KINDS = ["introduction", "traditional", "white"] as const;
+
+export const eventSchema = z.strictObject({
+  kind: z.enum(EVENT_KINDS),
+  title: z.string().min(1),
+  // The offset is required, so a time can never be read in the server's zone.
+  startsAt: z.iso.datetime({ offset: true }),
+  venue: z.string().min(1),
+  // https only: this becomes a link, and a "javascript:" URL would run code.
+  mapUrl: z.url({ protocol: /^https$/ }),
+  dressCode: z.string().min(1),
+  note: z.string().optional(),
+  sort: z.int(),
+});
+
 export const siteSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
+  /** Fictional showcase site: labels invented details in the UI. */
+  isDemo: z.boolean().default(false),
   coupleNames: z.string().min(1),
+  hostLine: z.string().min(1),
+  /** International format, digits only (2348012345678). Null: guest picks a contact. */
+  rsvpWhatsapp: z.string().regex(/^[1-9]\d{9,14}$/).nullable(),
+  events: z.array(eventSchema).min(1),
   theme: themeSchema,
   features: z.strictObject({
     tier: z.enum(TIERS),
@@ -25,4 +46,5 @@ export const siteSchema = z.object({
 });
 
 export type Theme = z.infer<typeof themeSchema>;
+export type WeddingEvent = z.infer<typeof eventSchema>;
 export type Site = z.infer<typeof siteSchema>;

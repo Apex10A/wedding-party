@@ -20,11 +20,19 @@
 
   --spacing-gutter: 1.25rem; /* page side padding */
   --spacing-section: clamp(3.5rem, 12vw, 7rem); /* space above and below a section */
+
+  --animate-strip-drop: strip-drop 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+
+  @keyframes strip-drop {
+    from {
+      transform: translateY(-100%);
+    }
+  }
 }
 
 @layer base {
   body {
-    @apply bg-paper font-serif text-ink;
+    @apply bg-paper font-serif text-ink lining-nums;
   }
 
   /* currentColor stays visible on both dark and light sections. */
