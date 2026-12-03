@@ -17,12 +17,12 @@ function CastCard({ member, index }: { member: CastMember; index: number }) {
           alt={photo.alt}
           width={photo.width}
           height={photo.height}
-          sizes="(min-width: 1024px) 360px, 45vw"
+          sizes="(min-width: 1024px) 360px, 72vw"
           className="aspect-square w-full object-cover"
         />
       ) : (
         <div aria-hidden="true">
-          <Rays colour={RAY_COLOURS[index % RAY_COLOURS.length]} className="aspect-square text-[min(13vw,7rem)]">
+          <Rays colour={RAY_COLOURS[index % RAY_COLOURS.length]} className="aspect-square text-[min(22vw,7rem)]">
             {/* NFC keeps a letter and its dot below together, as in "Ọ". */}
             {[...name.normalize("NFC")][0]}
           </Rays>
@@ -46,9 +46,17 @@ export function CastSection({ film, features }: { film: Film; features: SiteFeat
       features={features}
       colours="bg-cream text-ink"
     >
-      <ul className="grid w-full grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6">
+      <p className="lg:hidden">Swipe to meet everyone.</p>
+      {/* Phones get a swipe row: plain scrolling with snap points, so it needs no
+          JavaScript. The side padding lets the first and last card reach the middle.
+          tabIndex: keyboard users scroll it with the arrow keys. */}
+      <ul
+        tabIndex={0}
+        aria-labelledby="cast-title"
+        className="-mx-gutter flex snap-x snap-mandatory gap-4 self-stretch overflow-x-auto px-[calc(50vw-var(--card)/2)] py-4 [--card:min(72vw,20rem)] [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:p-0"
+      >
         {film.cast.map((member, index) => (
-          <li key={member.name}>
+          <li key={member.name} className="swipe-card w-(--card) shrink-0 snap-center lg:w-auto">
             <CastCard member={member} index={index} />
           </li>
         ))}
