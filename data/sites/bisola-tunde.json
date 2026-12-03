@@ -3,7 +3,12 @@
   "isDemo": true,
   "coupleNames": "Bisola & Tunde",
   "hostLine": "The Adébáyọ̀ family of Akure and the Ọláwálé family of Lagos invite you to celebrate the wedding of their children",
-  "heroPhoto": null,
+  "heroPhoto": {
+    "src": "/photos/hero.webp",
+    "alt": "The couple holding hands, he in a black agbada with long beads, she in a black gele and gown with a gold-trimmed fan",
+    "width": 960,
+    "height": 1200
+  },
   "greeting": {
     "lang": "yo",
     "text": "Ẹ kú àbọ̀ sí ìgbéyàwó wa"
@@ -17,6 +22,37 @@
     "Dance"
   ],
   "rsvpWhatsapp": null,
+  "gallery": [
+    {
+      "src": "/photos/proposal.webp",
+      "alt": "A man sliding a ring onto a woman’s finger",
+      "width": 800,
+      "height": 800,
+      "caption": "She said yes"
+    },
+    {
+      "src": "/photos/pre-wedding.webp",
+      "alt": "The couple posing under a fringed umbrella in front of an orange wall",
+      "width": 800,
+      "height": 800,
+      "caption": "Pre-wedding shoot"
+    },
+    {
+      "src": "/photos/party.webp",
+      "alt": "Friends dancing at a party",
+      "width": 800,
+      "height": 800,
+      "caption": "Dance rehearsal"
+    },
+    {
+      "src": "/photos/jollof.webp",
+      "alt": "A plate of jollof rice and grilled fish with fried plantain",
+      "width": 800,
+      "height": 800,
+      "caption": "Why you’re really coming"
+    }
+  ],
+  "photoCredits": "Photos from Unsplash by McFollis, Ayo Ogunseinde, Dwayne Joe, Frankie Cordoba, Gift Habeshaw and Keesha’s Kitchen.",
   "film": {
     "presenters": "The Adébáyọ̀ and Ọláwálé families present",
     "title": "Till jollof do us part",
@@ -29,22 +65,46 @@
       {
         "name": "Bisola",
         "role": "The Bride",
-        "line": "Said yes before he finished the question."
+        "line": "Said yes before he finished the question.",
+        "photo": {
+          "src": "/photos/bride.webp",
+          "alt": "Bisola smiling in a fringed black gele and beaded choker",
+          "width": 800,
+          "height": 800
+        }
       },
       {
         "name": "Tunde",
         "role": "The Groom",
-        "line": "Has been practising his prostration since December."
+        "line": "Has been practising his prostration since December.",
+        "photo": {
+          "src": "/photos/groom.webp",
+          "alt": "Tunde in an embroidered black fila and long beads",
+          "width": 800,
+          "height": 800
+        }
       },
       {
         "name": "Mummy Adébáyọ̀",
         "role": "The Chief Judge",
-        "line": "Three geles. One day. No apologies."
+        "line": "Three geles. One day. No apologies.",
+        "photo": {
+          "src": "/photos/mum-adebayo.webp",
+          "alt": "An older woman in a bright patterned headwrap, looking away with her chin up",
+          "width": 800,
+          "height": 800
+        }
       },
       {
-        "name": "Daddy Ọláwálé",
+        "name": "Mummy Ọláwálé",
         "role": "The Sponsor",
-        "line": "Still asking why there are two caterers."
+        "line": "Still asking why there are two caterers.",
+        "photo": {
+          "src": "/photos/mum-olawale.webp",
+          "alt": "A woman with short hair and pearl earrings, smiling",
+          "width": 800,
+          "height": 800
+        }
       },
       {
         "name": "Simi",
@@ -54,7 +114,13 @@
       {
         "name": "Kunle",
         "role": "The Best Man",
-        "line": "Lost the ring once. It will not happen again."
+        "line": "Lost the ring once. It will not happen again.",
+        "photo": {
+          "src": "/photos/best-man.webp",
+          "alt": "A young man in a grey suit with a very serious face",
+          "width": 800,
+          "height": 800
+        }
       }
     ],
     "credits": [

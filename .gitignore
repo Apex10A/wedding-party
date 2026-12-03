@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# full-size photo originals: too big to publish, and not all are cleared for use
+/assets/images/

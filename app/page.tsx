@@ -23,7 +23,6 @@ export default async function Invitation() {
   return (
     <>
       <Marquee words={site.marquee} />
-      {film && <TitleCard film={film} features={site.features} />}
       {isFeatureEnabled(site.features, "hero") && <Hero site={site} />}
       <main>
         {isFeatureEnabled(site.features, "oriki") && site.oriki.length > 0 && (
@@ -42,15 +41,26 @@ export default async function Invitation() {
             </div>
           </div>
         )}
-        {film && <CastSection film={film} features={site.features} />}
+        {film && (
+          <>
+            <TitleCard film={film} features={site.features} />
+            <CastSection film={film} features={site.features} />
+          </>
+        )}
         {isFeatureEnabled(site.features, "gallery") && (site.gallery.length > 0 || site.isDemo) && (
           <GallerySection site={site} />
         )}
         {film && <Credits film={film} features={site.features} />}
       </main>
-      {site.isDemo && (
+      {(site.isDemo || site.photoCredits) && (
         <footer className="bg-ink px-gutter py-8 text-center text-cream">
-          <p>Demo invitation. The couple, families, cast and venues are fictional.</p>
+          {site.isDemo && (
+            <p>
+              Demo invitation. The couple, families, cast and venues are fictional, and the
+              pictures are stock photos.
+            </p>
+          )}
+          {site.photoCredits && <p className="mt-2 text-sm">{site.photoCredits}</p>}
         </footer>
       )}
     </>

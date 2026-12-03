@@ -45,7 +45,7 @@ Contrast rules (all text must pass 4.5:1):
 8. Tier tag: small outlined pill ("Starter", "Standard", "Premium") on demo sections only. Hidden on real client sites.
 9. Personal guest link card: dashed ink border on cream, "WELCOME, AUNTY BISI." in Anton.
 10. Credits (Premium): ink band, Nollywood-style credits that roll once when reached, then "AFTER-PARTY? OBVIOUSLY."
-11. Title card (Premium): dark rays above the hero, film title in yellow Anton with a tomato hard shadow, "Rated O" sticker. Guests scroll past it; it never blocks the invitation.
+11. Title card (Premium): film poster directly above "Meet the cast", introduced by "If our wedding were a Nollywood film". Dark rays, title in yellow Anton with a tomato hard shadow, "Rated O" sticker.
 12. Cast card (Premium): photo or initial on rays, then an ink panel with the name, "as The Bride" and a joke.
 13. Oriki (Premium): green band, family name in yellow Anton, Yoruba lines in the accent font with the English below.
 
@@ -63,4 +63,6 @@ Performance:
 
 Storage (from step 5): the couple uploads to Supabase Storage. `site_images` records each photo's role: hero, gallery, event or aso-ebi.
 
-Demo: no photos of real people without their written consent. Use clearly marked "Your photo here" frames, or fabric, food and venue shots.
+Demo: no photos of real people without their written consent, except stock photos whose licence allows this use. Say in the footer that they are stock photos, and credit them. Otherwise use "Your photo here" frames.
+
+Full-size originals go in `assets/images/`, which git ignores. Only small WebP versions go in `public/photos/`.

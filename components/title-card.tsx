@@ -4,8 +4,9 @@ import { SectionTag } from "./section-tag";
 import { Sticker } from "./sticker";
 
 /**
- * Nollywood opening. Guests scroll past it instead of tapping through it, so the
- * invitation itself is never hidden behind an intro.
+ * Film poster that opens the Nollywood part of the page: the cast follows it. The
+ * title lands as guests scroll to it. Browsers without scroll-driven animation play
+ * that on page load instead, so there the title is simply in place.
  */
 export function TitleCard({ film, features }: { film: Film; features: SiteFeatures }) {
   return (
@@ -14,8 +15,12 @@ export function TitleCard({ film, features }: { film: Film; features: SiteFeatur
       className="sunburst overflow-clip text-cream [--ray-gap:var(--theme-ink)] [--ray:color-mix(in_srgb,var(--theme-tomato)_28%,var(--theme-ink))]"
     >
       <div className="mx-auto flex max-w-6xl flex-col items-center px-gutter py-8 text-center sm:py-14">
+        <p className="mb-3 text-label font-bold text-yellow uppercase">If our wedding were a Nollywood film</p>
         <p className="font-accent text-xl text-balance italic sm:text-2xl">{film.presenters}</p>
-        <p className="mt-4 max-w-[5.2em] -rotate-2 font-display text-[min(18.5vw,11rem)] leading-none text-balance text-yellow uppercase text-shadow-[0.05em_0.05em_0_var(--theme-tomato)] motion-safe:animate-slam">
+        <p
+          style={{ animationTimeline: "view()", animationRange: "entry 0% cover 40%" }}
+          className="mt-4 max-w-[5.2em] -rotate-2 font-display text-[min(18.5vw,11rem)] leading-none text-balance text-yellow uppercase text-shadow-[0.05em_0.05em_0_var(--theme-tomato)] motion-safe:animate-slam"
+        >
           {film.title}
         </p>
         <div className="mt-6 flex w-full max-w-2xl items-center justify-between gap-5 text-left">

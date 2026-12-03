@@ -110,6 +110,7 @@ export const siteSchema = z.object({
   /** A public Spotify playlist, as copied from Share > Copy link. */
   playlistUrl: z.string().regex(SPOTIFY_PLAYLIST, "Use a Spotify playlist link").optional(),
   gallery: z.array(photoSchema).default([]),
+  photoCredits: z.string().optional(),
   film: filmSchema.optional(),
   oriki: z.array(orikiSchema).default([]),
   theme: themeSchema,
