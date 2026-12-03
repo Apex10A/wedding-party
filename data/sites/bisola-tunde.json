@@ -3,6 +3,12 @@
   "isDemo": true,
   "coupleNames": "Bisola & Tunde",
   "hostLine": "The Adébáyọ̀ family of Akure and the Ọláwálé family of Lagos invite you to celebrate the wedding of their children",
+  "heroArt": {
+    "src": "/art/couple.svg",
+    "alt": "Illustration of the couple: the bride in an orange gele, lace and coral beads, holding a feather fan, and the groom in an ivory agbada and burgundy fila",
+    "width": 520,
+    "height": 762
+  },
   "rsvpWhatsapp": null,
   "theme": {
     "primary": "#5A1424",

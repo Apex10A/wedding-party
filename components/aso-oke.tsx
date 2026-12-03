@@ -91,29 +91,40 @@ function Cloth({ fill, className }: { fill: string; className: string }) {
   );
 }
 
-// Enough strips to cover a 2000px-wide screen; narrower screens crop both ends.
-const STRIP_COUNT = 37;
-const CENTRE = (STRIP_COUNT - 1) / 2;
+// Enough strips for half of a 2000px-wide screen; narrower panels crop the rest.
+const PANEL_STRIPS = 18;
 
-/** Fringed shawl for the hero. Strips drop in one by one from the centre. */
-export function AsoOkeShawl({ className }: { className: string }) {
+/**
+ * One half of the hero curtain. "Opening" squeezes the panel towards its outer edge,
+ * so the stripes bunch up like gathered fabric. Scaling is cheap even on old phones.
+ */
+export function AsoOkeCurtain({ side }: { side: "left" | "right" }) {
+  const isLeft = side === "left";
   return (
-    <div className={`flex justify-center overflow-hidden ${className}`}>
-      {Array.from({ length: STRIP_COUNT }, (_, i) => {
-        const distance = Math.abs(i - CENTRE);
-        return (
-          <div
-            key={i}
-            className="flex w-14 shrink-0 flex-col motion-safe:animate-strip-drop"
-            style={{ animationDelay: `${Math.min(distance, 12) * 110}ms` }}
-          >
-            <Cloth fill={`cloth-${VARIANTS[distance % VARIANTS.length]}`} className="grow" />
-            <svg aria-hidden="true" width="100%" height="24" className="block">
-              <rect width="100%" height="100%" fill="url(#fringe)" />
-            </svg>
-          </div>
-        );
-      })}
+    <div
+      aria-hidden="true"
+      className={`absolute inset-y-0 flex w-1/2 overflow-hidden transition-transform duration-[2200ms] ease-in-out will-change-transform group-has-checked/stage:scale-x-[0.13] motion-reduce:transition-none ${
+        isLeft ? "left-0 origin-left flex-row-reverse" : "right-0 origin-right"
+      }`}
+    >
+      {Array.from({ length: PANEL_STRIPS }, (_, i) => (
+        <div key={i} className="w-14 shrink-0">
+          <Cloth fill={`cloth-${VARIANTS[i % VARIANTS.length]}`} className="h-full" />
+        </div>
+      ))}
+      <div className="curtain-folds absolute inset-0" />
+    </div>
+  );
+}
+
+/** Fringed strip across the top of the stage. */
+export function AsoOkePelmet() {
+  return (
+    <div aria-hidden="true" className="absolute inset-x-0 top-0 drop-shadow-lg">
+      <AsoOkeBand variant="ivory" />
+      <svg width="100%" height="24" className="block bg-primary">
+        <rect width="100%" height="100%" fill="url(#fringe)" />
+      </svg>
     </div>
   );
 }

@@ -63,6 +63,13 @@ export const siteSchema = z.object({
   isDemo: z.boolean().default(false),
   coupleNames: z.string().min(1),
   hostLine: z.string().min(1),
+  /** Full-length cut-out of the couple: an illustration or a photo with no background. */
+  heroArt: z.strictObject({
+    src: z.string().startsWith("/art/"),
+    alt: z.string().min(1),
+    width: z.int().positive(),
+    height: z.int().positive(),
+  }),
   rsvpWhatsapp: whatsappNumber,
   events: z.array(eventSchema).min(1),
   // Optional, because Starter sites have none of these.

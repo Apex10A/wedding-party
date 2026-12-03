@@ -51,7 +51,8 @@ export default async function Invitation() {
       </main>
       {site.isDemo && (
         <footer className="bg-ink px-gutter py-8 text-center text-paper">
-          <p>Demo invitation. The couple, families and venues are fictional.</p>
+          <p>Demo invitation. The couple, families and venues are fictional, and the
+            illustration is a placeholder.</p>
         </footer>
       )}
     </>
