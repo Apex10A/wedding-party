@@ -1,0 +1,16 @@
+{
+  "slug": "bisola-tunde",
+  "coupleNames": "Bisola & Tunde",
+  "theme": {
+    "primary": "#5A1424",
+    "gold": "#C9A24B",
+    "paper": "#FAF3E3",
+    "ink": "#1A1210",
+    "accent": "#0E5C47"
+  },
+  "features": {
+    "tier": "premium",
+    "overrides": {},
+    "showTierTags": true
+  }
+}

@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Colour VALUES live in the site's config (data/sites/*.json) and
+ * arrive as --theme-* variables on <body>. `inline` makes utilities such as
+ * bg-primary point at those variables, so they follow the current site's theme.
+ *
+ * Contrast rule: gold text only on primary or ink. Gold on paper is unreadable.
+ */
+@theme inline {
+  --color-*: initial; /* drop Tailwind's palette so off-theme colours can't creep in */
+  --color-primary: var(--theme-primary);
+  --color-gold: var(--theme-gold);
+  --color-paper: var(--theme-paper);
+  --color-ink: var(--theme-ink);
+  --color-accent: var(--theme-accent);
+
+  --font-script: var(--font-charm), cursive;
+  --font-serif: var(--font-vollkorn), Georgia, serif;
+
+  --spacing-gutter: 1.25rem; /* page side padding */
+  --spacing-section: clamp(3.5rem, 12vw, 7rem); /* space above and below a section */
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-serif text-ink;
+  }
+
+  /* currentColor stays visible on both dark and light sections. */
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
